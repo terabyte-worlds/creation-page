@@ -511,9 +511,8 @@ a.mundo:hover .rotulo{ border-color:var(--hair-3); }
 }
 .hero-figura figcaption .forma-nome.saindo{ opacity:0; transform:translateY(4px); }
 
-/* segunda linha, menor, no topo da galáxia; some em telas de toque, onde não há cursor */
+/* segunda linha, menor, no topo da galáxia; no celular e no toque ela troca pela dica do trilho */
 .dica-mundos{ margin-top:8px; font-size:14px; color:var(--text-3); }
-@media (hover:none){ .dica-mundos{ display:none; } }
 
 /* ---------------- plataforma: números ---------------- */
 .plataforma-topo{ display:grid; gap:24px; margin-bottom:64px; }
@@ -741,6 +740,52 @@ a.mundo:hover .rotulo{ border-color:var(--accent-soft); }
   .mundo.lado-esq .linha::before{ left:auto; right:-3px; }
   .mundo .rotulo::before{ content:''; position:absolute; top:0; bottom:0; width:34px; right:100%; }
   .mundo.lado-esq .rotulo::before{ right:auto; left:100%; }
+}
+
+/* ==========================================================================
+   Galáxia no celular, no tablet e em telas de toque: visão de conjunto + trilho de cards.
+   O campo fica compacto (os quatro mundos cabem numa tela) e os cards, inteiros, ficam
+   num trilho que se desliza com o dedo. O trilho é montado pelo site.js.
+   ========================================================================== */
+.trilho-mundos, .pontos-mundos, .dica-toque{ display:none; }
+@media (max-width:1023px), (hover:none){
+  .campo{ min-height:0; height:min(80vw, 500px); margin-top:0; }
+  .campo .mundo .rotulo, .campo .mundo .linha{ display:none !important; }
+  .campo.com-aberto .mundo:not(.aberto){ opacity:1; }
+  .dica-mundos:not(.dica-toque){ display:none; }
+  .dica-toque{ display:block; }
+
+  .trilho-mundos{
+    position:relative; z-index:2; display:flex; gap:12px; margin-top:8px;
+    padding:4px var(--pad) 12px; overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; scroll-padding:0 var(--pad); scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .trilho-mundos::-webkit-scrollbar{ display:none; }
+  .card-mundo{
+    flex:0 0 min(80vw, 360px); scroll-snap-align:center; display:flex; flex-direction:column; overflow:hidden;
+    background:var(--ink-2); border:1px solid var(--hair-3); border-radius:var(--raio-card);
+    box-shadow:0 30px 60px -30px var(--sombra); opacity:0.62;
+    transition:opacity 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease);
+    transform:scale(0.97);
+  }
+  .card-mundo.ativo{ opacity:1; border-color:var(--accent-soft); transform:none; }
+  .card-mundo .rotulo-visual{ border-radius:0; aspect-ratio:2 / 1; }
+  .card-mundo .rotulo-corpo{ padding:14px 16px 16px; gap:5px; }
+  .card-mundo .rotulo-corpo{ flex:1; }
+  .card-mundo .nome{ font-family:var(--font-title); font-size:21px; font-weight:500; letter-spacing:-0.015em; color:var(--text-1); }
+  .card-mundo .texto{ font-size:14px; line-height:1.5; color:var(--text-2); }
+  .card-mundo .dado{ font-size:12px; color:var(--text-3); font-variant-numeric:tabular-nums; }
+  .card-mundo .entrar{ margin-top:auto; padding-top:8px; font-size:14px; font-weight:500; color:var(--accent); }
+  .card-mundo .entrar::after{ content:' →'; }
+
+  /* pontos: indicam o card atual; cada um é um alvo de toque de 32 px */
+  .pontos-mundos{ display:flex; justify-content:center; gap:2px; margin-top:8px; position:relative; z-index:2; }
+  .pontos-mundos button{ display:grid; place-items:center; width:32px; height:32px; padding:0; border:0; background:none; cursor:pointer; }
+  .pontos-mundos button::after{ content:''; width:7px; height:7px; border-radius:4px; background:var(--hair-3); transition:width 220ms var(--ease), background-color 220ms var(--ease); }
+  .pontos-mundos button[aria-current="true"]::after{ width:20px; background:var(--accent); }
+}
+@media (min-width:640px) and (max-width:1023px){
+  .card-mundo{ flex-basis:min(46vw, 380px); }
 }
 
 /* ---------------- roleta mínima (fim das páginas de projeto) ---------------- */

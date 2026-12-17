@@ -30,12 +30,14 @@ const COMP_DESKTOP = [
   { fx:0.74, fy:-0.28, r:0.026, d:0.22, per:80, tipo:'esfera',    n:180 }
 ];
 
+/* celular e tablet: um campo compacto em que os quatro mundos cabem juntos numa tela;
+   os cards ficam num trilho embaixo (site.js), não flutuando sobre os planetas */
 const COMP_MOBILE = [
-  { chave:'spacebase', fx:0.56, fy:0.70, r:0.300, d:1.00, per:66, tipo:'principal', n:2200, anelEsc:1.36, anelN:600, lado:'esq', pos:'cima', halo:true },
-  { chave:'gungame',  fx:0.34, fy:0.30, r:0.150, d:0.72, per:82, tipo:'nucleo',    n:900,  lado:'dir', pos:'baixo' },
-  { chave:'omni',     fx:0.80, fy:0.94, r:0.090, d:0.66, per:40, tipo:'espiral',   n:700,  lado:'esq', pos:'cima', halo:true },
-  { chave:'spacegarden', fx:0.84, fy:0.14, r:0.080, d:0.62, per:52, tipo:'cinturao',  n:600,  lado:'esq', pos:'baixo', halo:true },
-  { chave:'futuro-3', fx:0.10, fy:0.50, r:0.030, d:0.24, per:88, tipo:'esfera', n:200, lado:'dir', pos:'baixo', futuro:true },
+  { chave:'spacebase', fx:0.50, fy:0.52, r:0.185, d:1.00, per:66, tipo:'principal', n:2200, anelEsc:1.36, anelN:600, lado:'esq', pos:'cima', halo:true },
+  { chave:'gungame',  fx:0.19, fy:0.17, r:0.105, d:0.80, per:82, tipo:'nucleo',    n:900,  lado:'dir', pos:'baixo', halo:true },
+  { chave:'omni',     fx:0.83, fy:0.87, r:0.085, d:0.70, per:40, tipo:'espiral',   n:700,  lado:'esq', pos:'cima', halo:true },
+  { chave:'spacegarden', fx:0.84, fy:0.15, r:0.072, d:0.68, per:52, tipo:'cinturao',  n:600,  lado:'esq', pos:'baixo', halo:true },
+  { chave:'futuro-3', fx:0.13, fy:0.86, r:0.030, d:0.24, per:88, tipo:'esfera', n:200, lado:'dir', pos:'baixo', futuro:true },
   { fx:0.80, fy:-0.55, r:0.070, d:0.36, per:78, tipo:'latitudes', n:420 },
   { fx:0.28, fy:-0.22, r:0.040, d:0.24, per:61, tipo:'esfera',    n:200 },
   { fx:0.15, fy:-0.85, r:0.035, d:0.26, per:64, tipo:'oblata',    n:220 },
@@ -254,8 +256,10 @@ function construir(){
 /* ---------- interação: lente, crescimento e parallax ---------- */
 const ptr = { x:-1e4, y:-1e4, ativo:false };
 const par = { x:0, y:0 };
-let focado = null;
+let focado = campo.dataset.foco || null; // site.js roda antes e já pode ter escolhido o card do celular
 window.addEventListener('mousemove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.ativo = true; }, { passive:true });
+/* no celular, o card em destaque no trilho (site.js) acende o seu planeta */
+campo && campo.addEventListener('mundo-foco', e => { focado = e.detail; });
 document.addEventListener('mouseleave', () => { ptr.ativo = false; });
 
 function posicionarMundos(){
@@ -272,7 +276,8 @@ function posicionarMundos(){
     if(!el.dataset.ligado){
       el.dataset.ligado = '1';
       const liga = () => { focado = el.dataset.mundo; };
-      const solta = () => { if(focado === el.dataset.mundo) focado = null; };
+      /* ao soltar, volta para o mundo do card em destaque no celular (ou para nenhum) */
+      const solta = () => { if(focado === el.dataset.mundo) focado = campo.dataset.foco || null; };
       el.addEventListener('mouseenter', liga);
       el.addEventListener('mouseleave', solta);
       el.addEventListener('focus', liga);
@@ -385,8 +390,10 @@ function desenharMundo(c, m, t){
   let k = 0;
 
   const ativo = focado && m.chave === focado;
-  m.grow += ((ativo ? 1.08 : 1) - m.grow) * 0.08;
-  m.dim  += (((focado && !ativo) ? 0.55 : 1) - m.dim) * 0.08;
+  /* no celular o destaque é mais forte: o planeta do card cresce mais e os outros apagam mais */
+  const celular = W < 1024;
+  m.grow += ((ativo ? (celular ? 1.2 : 1.08) : 1) - m.grow) * 0.08;
+  m.dim  += (((focado && !ativo) ? (celular ? 0.42 : 0.55) : 1) - m.dim) * 0.08;
   m.lit  += ((ativo ? 1 : 0) - m.lit) * 0.1;
   const alphaBase = m.futuro ? (0.16 + 0.5 * m.lit) : m.alpha;
   const lente = ativo && ptr.ativo;
@@ -592,33 +599,6 @@ if(reduzido){
   iniciarLoop();
 }
 
-/* ---------- toque: etiqueta aparece quando o mundo passa pela faixa central da tela ---------- */
-if(window.matchMedia('(hover:none)').matches){
-  /* no toque, so UMA etiqueta acesa por vez: a do mundo mais proximo do centro da
-     tela. Mundos "em exploracao" ficam de fora. Passivo e limitado a um quadro. */
-  const alvosEtiqueta = Array.from(campo.querySelectorAll('.mundo')).filter(el => !el.classList.contains('futuro'));
-  let etiquetaAcesa = null, etiquetaPend = false;
-  const escolherEtiqueta = () => {
-    etiquetaPend = false;
-    const meio = window.innerHeight / 2, limite = window.innerHeight * 0.32;
-    let melhor = null, menor = Infinity;
-    for(const el of alvosEtiqueta){
-      const r = el.getBoundingClientRect();
-      if(r.bottom < 0 || r.top > window.innerHeight) continue;
-      const d = Math.abs((r.top + r.bottom) / 2 - meio);
-      if(d < menor){ menor = d; melhor = el; }
-    }
-    if(menor > limite) melhor = null;
-    if(melhor !== etiquetaAcesa){
-      if(etiquetaAcesa) etiquetaAcesa.classList.remove('visivel');
-      if(melhor) melhor.classList.add('visivel');
-      etiquetaAcesa = melhor;
-    }
-  };
-  const agendarEtiqueta = () => { if(!etiquetaPend){ etiquetaPend = true; requestAnimationFrame(escolherEtiqueta); } };
-  window.addEventListener('scroll', agendarEtiqueta, { passive:true });
-  window.addEventListener('resize', agendarEtiqueta, { passive:true });
-  escolherEtiqueta();
-}
+/* toque: os cards não flutuam mais sobre os planetas; vivem no trilho criado pelo site.js */
 
 })();

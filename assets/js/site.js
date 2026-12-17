@@ -69,6 +69,79 @@
     m.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(0); });
   });
 
+  /* galáxia no celular e no toque: os cards saem de cima dos planetas e viram um trilho
+     que se desliza com o dedo, embaixo da galáxia. O card em destaque acende o seu planeta;
+     tocar num planeta traz o card dele para o centro. No computador nada disso aparece. */
+  const MODO_TOQUE = matchMedia('(max-width: 1023px), (hover: none)');
+  const campoMundos = document.querySelector('.campo');
+  const planetas = campoMundos ? [...campoMundos.querySelectorAll('a.mundo')] : [];
+  if (planetas.length) {
+    const trilho = document.createElement('div');
+    trilho.className = 'trilho-mundos';
+    const pontos = document.createElement('div');
+    pontos.className = 'pontos-mundos';
+    const cards = planetas.map((m, i) => {
+      const card = document.createElement('a');
+      card.className = 'card-mundo';
+      card.href = m.getAttribute('href');
+      card.dataset.mundo = m.dataset.mundo;
+      card.setAttribute('aria-label', m.getAttribute('aria-label'));
+      /* o conteúdo é o mesmo do card do computador; as figuras (estação, Omni) são montadas
+         depois por figuras.js e omni.js, que rodam depois deste arquivo */
+      card.innerHTML = m.querySelector('.rotulo').innerHTML;
+      trilho.appendChild(card);
+      const p = document.createElement('button');
+      p.type = 'button';
+      p.setAttribute('aria-label', m.querySelector('.nome').textContent);
+      p.addEventListener('click', () => irPara(i));
+      pontos.appendChild(p);
+      return card;
+    });
+    campoMundos.after(trilho);
+    trilho.after(pontos);
+
+    let atual = -1;
+    const ativar = (i) => {
+      if (i === atual) return;
+      atual = i;
+      cards.forEach((c, k) => c.classList.toggle('ativo', k === i));
+      [...pontos.children].forEach((p, k) => p.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      if (MODO_TOQUE.matches) {
+        campoMundos.dataset.foco = cards[i].dataset.mundo;
+        campoMundos.dispatchEvent(new CustomEvent('mundo-foco', { detail: cards[i].dataset.mundo }));
+      }
+    };
+    const irPara = (i) => {
+      const c = cards[i];
+      trilho.scrollTo({ left: c.offsetLeft - (trilho.clientWidth - c.clientWidth) / 2, behavior: 'smooth' });
+      ativar(i);
+    };
+    /* o card mais perto do centro do trilho é o ativo */
+    let pend = false;
+    const medir = () => {
+      pend = false;
+      const meio = trilho.scrollLeft + trilho.clientWidth / 2;
+      let melhor = 0, menor = Infinity;
+      cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - meio); if (d < menor) { menor = d; melhor = k; } });
+      ativar(melhor);
+    };
+    trilho.addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(medir); } }, { passive: true });
+    /* tocar num planeta mostra o card dele, em vez de abrir a página direto */
+    planetas.forEach((m, i) => m.addEventListener('click', e => {
+      if (!MODO_TOQUE.matches) return;
+      e.preventDefault();
+      irPara(i);
+      const r = trilho.getBoundingClientRect();
+      if (r.bottom > innerHeight || r.top < 0) trilho.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    const aoMudarModo = () => {
+      if (MODO_TOQUE.matches) { atual = -1; medir(); }
+      else { delete campoMundos.dataset.foco; campoMundos.dispatchEvent(new CustomEvent('mundo-foco', { detail: null })); }
+    };
+    MODO_TOQUE.addEventListener ? MODO_TOQUE.addEventListener('change', aoMudarModo) : MODO_TOQUE.addListener(aoMudarModo);
+    ativar(0);
+  }
+
   /* menu de idiomas: <details> abre e fecha sozinho (toque, clique, teclado);
      aqui ele também fecha com clique fora, com Esc e ao rolar a página */
   const idiomas = document.querySelectorAll('details.idioma');
