@@ -3,927 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multiverse Gun Game — Terabyte Worlds</title>
-<meta name="description" content="1v1 duels across five parallel arenas, with the arena and the weapon changing every round. Public on Fortnite since August 2026.">
+<title>Multiverse Gun Game · Terabyte Worlds</title>
+<meta name="description" content="Multiverse Gun Game: five arenas in parallel in Fortnite, swapping arena and weapon every round. Top 15 of 350 islands at the UEFN Student Bootcamp 2026.">
 <link rel="canonical" href="https://terabyteworlds.com/en/multiverse-gun-game/">
 <link rel="alternate" hreflang="pt-BR" href="https://terabyteworlds.com/multiverse-gun-game/">
 <link rel="alternate" hreflang="en" href="https://terabyteworlds.com/en/multiverse-gun-game/">
-<link rel="alternate" hreflang="x-default" href="https://terabyteworlds.com/multiverse-gun-game/">
-
+<link rel="alternate" hreflang="it" href="https://terabyteworlds.com/it/multiverse-gun-game/">
+<link rel="alternate" hreflang="x-default" href="https://terabyteworlds.com/en/multiverse-gun-game/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="it_IT">
 <meta property="og:site_name" content="Terabyte Worlds">
-<meta property="og:title" content="Multiverse Gun Game — Terabyte Worlds">
-<meta property="og:description" content="1v1 duels across five parallel arenas, with the arena and the weapon changing every round. Public on Fortnite since August 2026.">
+<meta property="og:title" content="Multiverse Gun Game · Terabyte Worlds">
+<meta property="og:description" content="Five arenas in parallel, a new arena and weapon every round.">
 <meta property="og:url" content="https://terabyteworlds.com/en/multiverse-gun-game/">
-<meta property="og:image" content="https://terabyteworlds.com/og-multiverse-gun-game.jpg">
+<meta property="og:image" content="https://terabyteworlds.com/img/og/gungame-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Multiverse Gun Game — Terabyte Worlds">
-<meta name="twitter:description" content="1v1 duels across five parallel arenas, with the arena and the weapon changing every round. Public on Fortnite since August 2026.">
-<meta name="twitter:image" content="https://terabyteworlds.com/og-multiverse-gun-game.jpg">
-
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180.png">
-<meta name="theme-color" content="#0A0E1A">
-
+<meta name="theme-color" content="#090c14">
 <link rel="preload" href="../../fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-
 <script>document.documentElement.className = 'js';</script>
-
-<style>
-/* fontes auto-hospedadas: 2 arquivos variaveis, mesma origem, sem requisicao bloqueante ao Google */
-@font-face{ font-family:'Space Grotesk'; font-style:normal; font-weight:300 700; font-display:swap;
-  src:url(../../fonts/space-grotesk-latin-var.woff2) format('woff2'); }
-@font-face{ font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap;
-  src:url(../../fonts/inter-latin-var.woff2) format('woff2'); }
-:root{
-  --deep-space:#0A0E1A;
-  --void:#06090F;
-  --raised:#0C1120;
-  --frost:#E8F4F8;
-  --ash:#9AAAB8;
-  --steel:#4A5568;
-  --electric:#00F5FF;
-  --signal:#0099CC;
-  --linha-signal:rgba(0,153,204,0.30);
-
-  --font-title:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-
-  --pad:20px;
-  --gap-secao:64px;
-  --h-cab:72px;
-
-  /* movimento: iguais à home */
-  --ease-out:cubic-bezier(0.22,1,0.36,1);
-  --ease-inout:cubic-bezier(0.65,0,0.35,1);
-  --t-hover:200ms;
-  --t-entrada:800ms;
-  --t-revela:700ms;
-
-  --vidro-bg:rgba(10,14,26,0.46);
-  --vidro-borda:rgba(232,244,248,0.10);
-  --vidro-brilho:inset 0 1px 0 rgba(232,244,248,0.12);
-}
-@media (min-width:640px){ :root{ --pad:32px; } }
-@media (min-width:1024px){ :root{ --pad:64px; --gap-secao:112px; } }
-
-*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-
-html{
-  overflow-x:hidden; overflow-x:clip; -webkit-text-size-adjust:100%;
-  scroll-behavior:smooth;
-  scrollbar-color:rgba(0,153,204,0.45) var(--void);
-  scrollbar-width:thin;
-}
-::selection{ background:var(--electric); color:var(--deep-space); }
-
-body{
-  min-height:100vh;
-  overflow-x:hidden; overflow-x:clip;
-  background:radial-gradient(ellipse 120% 90% at 68% 45%, #0E1526 0%, var(--deep-space) 55%, var(--void) 100%);
-  color:var(--frost);
-  font-family:var(--font-body);
-  font-size:16px;
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-}
-@media (max-width:639px){ body{ font-size:15px; } }
-
-a{ color:inherit; text-decoration:none; transition:color 150ms ease; }
-a:hover{ color:var(--electric); }
-:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-img{ display:block; max-width:100%; height:auto; }
-
-/* ---------- tipografia ---------- */
-h1,h2,h3{ text-wrap:balance; }
-h1{ font-family:var(--font-title); font-weight:700; font-size:clamp(34px,5.4vw,60px); line-height:1.05; letter-spacing:-0.015em; color:var(--frost); }
-h2{ font-family:var(--font-title); font-weight:700; font-size:clamp(26px,3.2vw,40px); line-height:1.12; color:var(--frost); }
-h3{ font-family:var(--font-title); font-weight:500; font-size:21px; line-height:1.3; color:var(--electric); }
-.lead{ font-family:var(--font-title); font-weight:400; font-size:clamp(17px,2vw,22px); line-height:1.45; max-width:56ch; color:var(--frost); }
-p{ max-width:66ch; text-wrap:pretty; }
-.etiqueta{
-  font-family:var(--font-body); font-weight:500;
-  font-size:11px; line-height:1.6; letter-spacing:0.14em; text-transform:uppercase;
-  color:var(--ash); max-width:none; font-variant-numeric:tabular-nums;
-}
-@media (min-width:640px){ .etiqueta{ font-size:12px; } }
-.etiqueta-secao{
-  color:var(--electric); font-family:var(--font-title); font-weight:500;
-  font-size:clamp(14px, 1.1vw, 16px); letter-spacing:0.16em;
-}
-
-/* ---------- vidro ---------- */
-.vidro{
-  background:var(--vidro-bg);
-  -webkit-backdrop-filter:blur(22px) saturate(1.3);
-  backdrop-filter:blur(22px) saturate(1.3);
-  border:1px solid var(--vidro-borda);
-  box-shadow:var(--vidro-brilho);
-}
-
-/* ---------- botões ---------- */
-.acoes{ display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
-.botao{
-  display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 24px;
-  border-radius:10px; font-family:var(--font-title); font-weight:500; font-size:15px; line-height:1;
-  text-decoration:none; will-change:transform; white-space:nowrap; flex:0 0 auto;
-  transition:background-color var(--t-hover) var(--ease-out), border-color var(--t-hover) var(--ease-out),
-             color var(--t-hover) var(--ease-out), transform var(--t-hover) var(--ease-out),
-             box-shadow var(--t-hover) var(--ease-out);
-}
-.botao .seta{ display:inline-block; transition:transform var(--t-hover) var(--ease-out); }
-.botao-primario{ background:var(--electric); border:1px solid var(--electric); color:var(--deep-space); box-shadow:0 0 0 0 rgba(0,245,255,0); }
-.botao-secundario{ background:rgba(232,244,248,0.06); border:1px solid rgba(232,244,248,0.14); color:var(--frost); box-shadow:0 0 0 0 rgba(0,0,0,0); }
-@media (hover:hover){
-  .botao:hover{ transform:translateY(-2px); }
-  .botao-primario:hover{ background:var(--frost); border-color:var(--frost); color:var(--deep-space); box-shadow:0 10px 24px -10px rgba(232,244,248,0.35); }
-  .botao-secundario:hover{ box-shadow:0 10px 24px -12px rgba(0,0,0,0.6); }
-  .botao:hover .seta{ transform:translateX(4px); }
-  .botao:hover .seta-baixo{ transform:translateY(3px); }
-}
-.botao:active{ transform:translateY(0) scale(0.985); transition-duration:80ms; }
-.botao:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-
-/* ---------- canvas de fundo ---------- */
-#campo-mundos{ position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; pointer-events:none; }
-.no-js #campo-mundos{ display:none; }
-
-/* ---------- cabeçalho flutuante ---------- */
-.cabecalho{
-  position:sticky; top:12px; z-index:10;
-  margin:12px var(--pad) 0;
-  height:60px; padding:0 16px 0 20px;
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  border-radius:14px;
-}
-@media (min-width:640px){ .cabecalho{ top:16px; margin-top:16px; height:64px; padding:0 20px 0 24px; } }
-.marca{ display:flex; align-items:center; gap:14px; color:var(--frost); }
-.marca img{ height:28px; width:auto; }
-.wordmark{ font-family:var(--font-title); font-size:15px; letter-spacing:0.14em; line-height:1; white-space:nowrap; color:var(--frost); }
-@media (min-width:640px){ .wordmark{ font-size:17px; } }
-.wordmark b{ font-weight:700; }
-.wordmark span{ font-weight:400; }
-.nav{ display:flex; align-items:center; gap:28px; }
-.nav a,.nav span{ font-family:var(--font-body); font-weight:500; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap; }
-.nav a{ color:var(--frost); }
-.nav a:hover{ color:var(--electric); }
-.idioma{ display:flex; gap:8px; color:var(--ash); padding-left:20px; border-left:1px solid var(--linha-signal); }
-.idioma .ativo{ color:var(--frost); }
-.idioma a{ color:var(--ash); }
-
-/* ---------- hero ---------- */
-.hero{
-  position:relative; z-index:1;
-  min-height:calc(100vh - var(--h-cab));
-  min-height:calc(100svh - var(--h-cab));
-  display:flex; flex-direction:column; justify-content:center;
-  padding:48px var(--pad) 96px;
-}
-.hero-painel{
-  position:relative; max-width:800px;
-  padding:clamp(24px,4vw,40px);
-  border-radius:20px;
-  display:flex; flex-direction:column; gap:24px;
-  box-shadow:var(--vidro-brilho), inset 0 -1px 0 rgba(0,153,204,0.18);
-}
-.hero-painel > .etiqueta{ display:flex; align-items:center; gap:16px; }
-.hero-painel > .etiqueta::before{ content:''; width:24px; height:1px; background:var(--electric); flex:0 0 auto; }
-.hero-painel > .etiqueta b{ color:var(--electric); font-weight:500; }
-
-.ficha{
-  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px 32px;
-  padding-top:24px; border-top:1px solid var(--linha-signal);
-}
-@media (min-width:640px){ .ficha{ grid-template-columns:repeat(auto-fit, minmax(112px, max-content)); gap:20px 48px; } }
-.ficha div{ min-width:0; }
-.ficha dd{ font-family:var(--font-title); font-weight:500; font-size:15px; line-height:1.3; color:var(--frost); margin-top:6px; }
-
-.js .entra{ opacity:0; animation:entrar 600ms ease forwards; }
-.js .entra-2{ animation-delay:120ms; }
-.js .entra-3{ animation-delay:240ms; }
-.js .entra-4{ animation-delay:360ms; }
-.js .entra-5{ animation-delay:480ms; }
-@keyframes entrar{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
-
-/* ---------- seções ---------- */
-.secao{
-  position:relative; z-index:1;
-  background:var(--deep-space);
-  padding:var(--gap-secao) var(--pad);
-  scroll-margin-top:96px;
-}
-/* a galáxia se dissolve em degradê na primeira seção opaca */
-.secao-abertura{
-  background:linear-gradient(to bottom, rgba(10,14,26,0) 0%, var(--deep-space) 260px);
-  padding-top:calc(var(--gap-secao) + 64px);
-  padding-bottom:0;
-}
-.secao-alt{ background:linear-gradient(to bottom, var(--deep-space) 0%, var(--raised) 240px, var(--raised) 100%); }
-.secao-alt + .secao:not(.secao-alt):not(.secao-contato){ background:linear-gradient(to bottom, var(--raised) 0%, var(--deep-space) 240px, var(--deep-space) 100%); }
-.secao-contato{ background:linear-gradient(to bottom, var(--deep-space) 0%, var(--void) 260px, var(--void) 100%); }
-.midia{ max-width:1440px; margin:0 auto; }
-.secao-cabeca{
-  display:flex; align-items:center; gap:16px;
-  margin-bottom:32px;
-}
-.secao-cabeca::before{ content:''; width:40px; height:1px; background:var(--electric); }
-.secao h2{ margin-bottom:48px; max-width:24ch; }
-.leitura{ max-width:720px; }
-.leitura p + p,.leitura p + .destaque,.leitura .destaque + p{ margin-top:24px; }
-
-.js .fade{ opacity:0; transform:translateY(24px); transition:opacity var(--t-revela) var(--ease-out), transform var(--t-revela) var(--ease-out); }
-.js .fade.visto{ opacity:1; transform:none; }
-.js .fade .secao-cabeca::before{ transform:scaleX(0); transform-origin:left; transition:transform 600ms var(--ease-out) 100ms; }
-.js .fade.visto .secao-cabeca::before{ transform:scaleX(1); }
-
-/* ---------- moldura de imagem e vídeo ---------- */
-.moldura{ margin:0; }
-.moldura .quadro{ aspect-ratio:16/9; overflow:hidden; border:1px solid var(--linha-signal); border-radius:8px; background:var(--void); }
-.moldura img{ width:100%; height:100%; object-fit:cover; }
-.moldura figcaption{ margin-top:8px; }
-.par-imagens{ display:grid; gap:24px; margin-top:40px; }
-@media (min-width:640px){ .par-imagens{ grid-template-columns:1fr 1fr; } }
-.video{
-  position:relative; aspect-ratio:16/9; width:100%;
-  border:1px solid var(--linha-signal); border-radius:8px; overflow:hidden; background:var(--void);
-}
-.video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-
-/* ---------- listas ---------- */
-.passos{ list-style:none; margin-top:32px; display:grid; gap:16px; max-width:720px; }
-.passos li{ display:grid; grid-template-columns:32px 1fr; gap:16px; align-items:baseline; }
-.passos .num{ color:var(--electric); }
-.destaque{
-  padding:8px 0 8px 24px; border-left:1px solid rgba(0,153,204,0.45);
-  font-family:var(--font-title); font-weight:400; font-size:clamp(17px,2vw,22px); line-height:1.45; max-width:56ch;
-}
-.passos + .leitura{ margin-top:32px; }
-.roda{ list-style:none; display:grid; gap:16px; max-width:720px; }
-.roda li{ position:relative; padding-left:24px; }
-.roda li::before{ content:''; position:absolute; left:0; top:0.65em; width:5px; height:5px; border-radius:50%; background:var(--electric); }
-.fecho{ margin-top:32px; color:var(--ash); font-size:14px; }
-
-@media (min-width:1024px){
-  .duas-colunas{ display:grid; grid-template-columns:5fr 7fr; gap:64px; align-items:start; }
-}
-.duas-colunas .moldura{ margin-top:32px; }
-@media (min-width:1024px){ .duas-colunas .moldura{ margin-top:0; } }
-
-/* ---------- outro mundo ---------- */
-.faixa-outro{ display:flex; flex-direction:column; gap:8px; }
-.faixa-outro a{
-  color:var(--electric); font-family:var(--font-title); font-weight:500;
-  font-size:clamp(20px,3vw,32px); line-height:1.2; width:max-content;
-}
-.faixa-outro a:hover{ color:var(--frost); }
-
-/* ---------- contato ---------- */
-.contato-grade{ display:grid; gap:48px; align-items:end; }
-@media (min-width:1200px){ .contato-grade{ grid-template-columns:minmax(0,1fr) auto; } }
-.contato-grade h2{ margin-bottom:24px; }
-.email-bloco{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
-.email-grande{
-  font-family:var(--font-title); font-weight:500;
-  font-size:clamp(18px,4.2vw,34px); line-height:1.2; color:var(--electric);
-  white-space:nowrap; overflow-wrap:normal; word-break:keep-all; max-width:100%;
-}
-@media (max-width:359px){ .email-grande{ font-size:15px; letter-spacing:-0.01em; } }
-.email-grande:hover{ color:var(--frost); }
-
-/* ---------- rodapé ---------- */
-.rodape{ position:relative; z-index:1; background:var(--void); display:grid; gap:24px; align-items:center; padding:32px var(--pad) 48px; }
-@media (min-width:1024px){
-  .rodape{ grid-template-columns:1fr auto 1fr; }
-  .rodape .rodape-dir{ justify-self:end; }
-}
-.rodape-esq{ display:flex; align-items:center; gap:16px; color:var(--ash); font-size:14px; }
-.rodape-esq img{ height:24px; width:auto; }
-.tagline{ font-family:var(--font-title); font-weight:500; font-size:clamp(17px,2vw,22px); line-height:1.15; color:var(--frost); }
-.rodape-dir .idioma{ border:0; padding:0; font-family:var(--font-body); font-weight:500; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; }
-
-/* ---------- movimento reduzido ---------- */
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  *,*::before,*::after{ animation:none !important; transition:none !important; }
-  .js .entra{ opacity:1; }
-  .js .fade{ opacity:1; transform:none; }
-}
-
-/* ---------- voltar ao topo ---------- */
-.topo{
-  position:fixed; right:max(20px, var(--pad)); bottom:72px; z-index:9;
-  display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
-  color:var(--electric); text-decoration:none; cursor:pointer;
-  opacity:0; transform:translateY(12px); pointer-events:none;
-  transition:opacity 320ms cubic-bezier(0.22,1,0.36,1), transform 320ms cubic-bezier(0.22,1,0.36,1), border-color 200ms, color 200ms;
-}
-.topo.ativo{ opacity:1; transform:none; pointer-events:auto; }
-.topo svg{ display:block; width:18px; height:18px; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-@media (hover:hover){
-  .topo:hover{ border-color:var(--electric); color:var(--frost); }
-  .topo:hover svg{ transform:translateY(-2px); }
-}
-.topo:active{ transform:scale(0.96); }
-.topo:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-@media (prefers-reduced-motion: reduce){ .topo{ transform:none; transition:opacity 200ms; } .topo:hover svg{ transform:none; } }
-
-/* ==================== ajustes de celular ==================== */
-/* o seletor de idioma sai do cabecalho e vira botao flutuante; isso libera
-   espaco suficiente para o nome da marca caber junto do logo no celular */
-@media (max-width:639px){
-  .cabecalho{ padding:0 14px 0 16px; gap:12px; }
-  .marca{ gap:12px; padding:8px 0; }
-  .wordmark{ display:inline; font-size:13px; letter-spacing:0.10em; }
-  .nav .idioma{ display:none; }
-  .nav a{ padding:12px 0; }
-}
-@media (max-width:339px){ .wordmark{ display:none; } }
-
-/* botao flutuante de idioma: so no celular, logo acima da seta de voltar ao topo */
-.idioma-flutuante{ display:none; }
-@media (max-width:639px){
-  .idioma-flutuante{
-    position:fixed; right:max(20px, var(--pad)); bottom:132px; z-index:9;
-    display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
-    font-family:var(--font-title); font-weight:500; font-size:13px; letter-spacing:0.06em;
-    color:var(--electric); text-decoration:none;
-    transition:color 200ms, border-color 200ms;
-  }
-  .idioma-flutuante:active{ transform:scale(0.96); }
-  .idioma-flutuante:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-}
-</style>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/roleta.js" defer></script>
+<script src="../../assets/js/galaxia.js" defer></script>
+<script src="../../assets/js/omni.js" defer></script>
+<script type="module" src="../../assets/js/figuras.js"></script>
 </head>
 <body>
 
 <canvas id="campo-mundos" aria-hidden="true"></canvas>
 
-<div id="regiao-campo">
-<header class="cabecalho vidro">
-  <a class="marca" href="../" aria-label="Terabyte Worlds — home">
-    <img src="../../logo.svg" alt="" width="28" height="28">
+<header class="cabecalho">
+  <a class="marca" href="../" aria-label="Terabyte Worlds, home">
+    <img src="../../logo.svg" alt="" width="26" height="26">
     <span class="wordmark"><b>TERABYTE</b> <span>WORLDS</span></span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#contato">Contact</a>
-    <span class="idioma"><a href="../../multiverse-gun-game/" lang="pt-BR" hreflang="pt-BR">PT</a><span>/</span><span class="ativo" aria-current="page">EN</span></span>
+    <a class="so-largo" href="../#possibilidades">Possibilities</a>
+    <a class="so-largo" href="../#mundos">Worlds</a>
+    <a class="so-largo" href="../#processo">Process</a>
+    <a class="botao botao-primario" href="../#contato">Start a project</a>
+    <details class="idioma">
+      <summary aria-label="Language: English"><svg class="globo" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><ellipse cx="8" cy="8" rx="2.6" ry="6.2"/><path d="M1.8 8h12.4"/></svg><span>EN</span><svg class="seta" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></summary>
+      <ul>
+        <li><a href="../../multiverse-gun-game/" lang="pt-BR" hreflang="pt-BR"><span>Português</span><span class="sigla">PT</span></a></li>
+        <li><a href="../../en/multiverse-gun-game/" lang="en" hreflang="en" aria-current="page"><span>English</span><span class="sigla">EN</span></a></li>
+        <li><a href="../../it/multiverse-gun-game/" lang="it" hreflang="it"><span>Italiano</span><span class="sigla">IT</span></a></li>
+      </ul>
+    </details>
   </nav>
 </header>
 
-<section class="hero" aria-labelledby="titulo">
-  <div class="hero-painel vidro">
-    <p class="etiqueta entra"><span><b>World 02</b> · Public · UEFN</span></p>
-    <h1 id="titulo" class="entra entra-2">Multiverse Gun Game</h1>
-    <p class="lead entra entra-3">Five arenas running in parallel. Every round you switch arena and switch weapon, and no two matches in a row are ever the same.</p>
-    <dl class="ficha entra entra-4">
-      <div><dt class="etiqueta">Platform</dt><dd>Fortnite / UEFN</dd></div>
-      <div><dt class="etiqueta">Island code</dt><dd>0148-7776-4579</dd></div>
-      <div><dt class="etiqueta">Public</dt><dd>17 August 2026</dd></div>
-      <div><dt class="etiqueta">Type</dt><dd>1v1 duel</dd></div>
-    </dl>
-    <div class="acoes entra entra-5">
-      <a class="botao botao-primario" href="https://fortnite.com/@terabyteworlds/0148-7776-4579" target="_blank" rel="noopener">Play on Fortnite ↗</a>
-      <a class="botao botao-secundario" href="#video">Watch the video</a>
+<main>
+<section class="hero" data-galaxia aria-labelledby="titulo">
+  <div class="campo" id="campo" data-so-estrelas hidden></div>
+  <div class="conteudo">
+    <div class="hero-texto">
+      <p class="estado-mundo publico entra">Public in Fortnite</p>
+      <h1 id="titulo" class="entra entra-2">Multiverse Gun Game</h1>
+      <p class="lead entra entra-3">Five arenas running in parallel. Every round you switch arena and weapon, and no two matches in a row are the same.</p>
+      <dl class="ficha entra entra-3">
+        <div><dt>Code</dt><dd>0148-7776-4579</dd></div>
+        <div><dt>Public since</dt><dd>17 Aug 2026</dd></div>
+        <div><dt>Type</dt><dd>1v1 duel</dd></div>
+        <div><dt>Platform</dt><dd>Fortnite, UEFN</dd></div>
+      </dl>
+      <div class="acoes entra entra-4">
+        <a class="botao botao-primario" href="https://fortnite.com/@terabyteworlds/0148-7776-4579" target="_blank" rel="noopener">Play in Fortnite</a>
+        <a class="botao botao-secundario" href="#video">Watch the video</a>
+      </div>
     </div>
-  </div>
-</section>
-</div>
-
-<section class="secao secao-abertura" aria-label="Opening image">
-  <div class="midia fade">
-    <figure class="moldura">
-      <div class="quadro"><img src="../../img/gungame-abertura.webp" alt="Multiverse Gun Game arena during a rocket launcher round" width="2089" height="1175" loading="lazy"></div>
-      <figcaption class="etiqueta">FIG. 01 — MULTIVERSE GUN GAME · ARENA</figcaption>
+    <figure class="hero-figura entra entra-3">
+      <div class="quadro"><img src="../../img/gungame-abertura.webp" alt="A Multiverse Gun Game arena during a bazooka round" width="2089" height="1175"></div>
+      <figcaption>An arena during a bazooka round</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="secao" id="como-se-joga" aria-labelledby="t-joga">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">01 / How it plays</span></div>
-    <h2 id="t-joga">Win the round, and everything moves.</h2>
-    <div class="duas-colunas">
+  <div class="conteudo revela">
+    <div class="duas estreita">
       <div class="leitura">
-        <p>Five arenas run at the same time, each with its own duel. At the end of every round, the system redistributes the players and swaps everyone's weapon. You never memorize a map or settle into a weapon.</p>
+        <p class="indice"><span class="num">01</span>How it plays</p>
+        <h2 id="t-joga">Win the round, and everything moves.</h2>
+        <p>Five arenas run at the same time, each with its own duel. At the end of every round the system redistributes the players and swaps everyone's weapon. You never memorize a map or settle into a weapon.</p>
       </div>
-      <figure class="moldura">
-        <div class="quadro"><img src="../../img/gungame-arenas.webp" alt="The five Multiverse Gun Game arenas side by side: city, ice, industrial room, lava and space" width="1920" height="1080" loading="lazy"></div>
-        <figcaption class="etiqueta">FIG. 02 — THE FIVE ARENAS</figcaption>
+      <figure>
+        <div class="quadro"><img src="../../img/gungame-arenas.webp" alt="The five arenas side by side: city, ice, industrial room, lava and space" width="1920" height="1080" loading="lazy"></div>
+        <figcaption>The five arenas</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="secao secao-alt" id="video" aria-labelledby="t-video">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">02 / The video</span></div>
-    <h2 id="t-video">See the map in play.</h2>
+<section class="secao alt" id="video" aria-labelledby="t-video">
+  <div class="conteudo revela">
+    <div class="secao-cabeca">
+      <p class="indice"><span class="num">02</span>The video</p>
+      <h2 id="t-video">See the map in play.</h2>
+    </div>
     <div class="video">
-      <iframe src="https://www.youtube.com/embed/agvSo2EXVMU" title="Multiverse Gun Game — map video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe src="https://www.youtube.com/embed/_VWlBd1oKKY" title="Multiverse Gun Game, map video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </section>
 
 <section class="secao" id="sistema" aria-labelledby="t-sistema">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">03 / The system behind it</span></div>
-    <h2 id="t-sistema">One Verse device, written from scratch.</h2>
-    <div class="duas-colunas">
+  <div class="conteudo revela">
+    <div class="duas estreita">
       <div class="leitura">
-        <p>Arena rotation, weapon swaps, scoring and player redistribution all run in a single Verse device, written by Terabyte from scratch, with no ready-made base. The map was selected among the top 15 of 350 islands in the UEFN Bootcamp 2026.</p>
+        <p class="indice"><span class="num">03</span>The system behind it</p>
+        <h2 id="t-sistema">One Verse device, written from scratch.</h2>
+        <p>The arena rotation, the weapon swap, the scoring and the redistribution of players all run in a single Verse device, written by Terabyte with no starter kit.</p>
+        <p>The map was selected among the top 15 of 350 islands at the UEFN Student Bootcamp 2026.</p>
       </div>
-      <figure class="moldura">
-        <div class="quadro"><img src="../../img/uefn-bootcamp-2026.webp" alt="Epic Games' UEFN Student Bootcamp 2026 badge" width="1120" height="630" loading="lazy"></div>
-        <figcaption class="etiqueta">FIG. 03 — UEFN STUDENT BOOTCAMP 2026 · TOP 15 SELECTION</figcaption>
+      <figure>
+        <div class="quadro"><img src="../../img/uefn-bootcamp-2026.webp" alt="Epic Games UEFN Student Bootcamp 2026 badge" width="1120" height="630" loading="lazy"></div>
+        <figcaption>UEFN Student Bootcamp 2026, top 15 selection</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="secao secao-alt" id="licao" aria-labelledby="t-licao">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">04 / What it taught us</span></div>
-    <h2 id="t-licao">A 1v1 duel depends on someone being on the other side.</h2>
+<section class="secao alt" id="licao" aria-labelledby="t-licao">
+  <div class="conteudo revela">
+    <div class="secao-cabeca">
+      <p class="indice"><span class="num">04</span>What it taught us</p>
+      <h2 id="t-licao">A 1v1 duel needs someone on the other side.</h2>
+    </div>
     <div class="leitura">
-      <p>It was the first map Terabyte published and measured, and the lesson was direct: whoever joins and finds no one leaves in under a minute. The map is under revision to work with few players. That measurement is what gave rise to The Shopping District, where progression keeps going even when you play alone.</p>
+      <p>It was the first map Terabyte published and measured, and the lesson was blunt: players who join and find nobody leave in under a minute.</p>
+      <p>The map is being reworked to play well with few players, and that measurement changed how we design every world since: progression has to keep existing even when someone plays alone.</p>
     </div>
   </div>
 </section>
 
-<section class="secao" aria-label="Another world">
-  <div class="midia fade faixa-outro">
-    <p class="etiqueta">Another world</p>
-    <a href="../the-shopping-district/">The Shopping District →</a>
-  </div>
-</section>
-
-<section class="secao secao-contato" id="contato" aria-labelledby="t-contato">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">05 / Contact</span></div>
-    <div class="contato-grade">
-      <div class="leitura">
-        <h2 id="t-contato">One residency per world. One partnership at a time.</h2>
-        <p>Multiverse Gun Game is public and can be played now. Terabyte's world in production is The Shopping District, and its residency is open to a creator with their own community. UEFN creators who want to see the maps from the inside are welcome too.</p>
+<section class="secao fundo" id="contato" aria-labelledby="t-contato">
+  <div class="conteudo revela">
+    <p class="indice"><span class="num">05</span>Contact</p>
+    <div class="contato">
+      <div>
+        <h2 id="t-contato">Play it now, or bring the next idea.</h2>
+        <p class="lead">Multiverse Gun Game is public and playable with code 0148-7776-4579. If you want a world with its own systems like this one, talk to us.</p>
       </div>
       <div class="email-bloco">
         <a class="email-grande" href="mailto:contact@terabyteworlds.com">contact@terabyteworlds.com</a>
         <div class="acoes">
-          <a class="botao botao-primario" href="https://fortnite.com/@terabyteworlds/0148-7776-4579" target="_blank" rel="noopener">Play on Fortnite ↗</a>
-          <a class="botao botao-secundario" href="mailto:contact@terabyteworlds.com">Talk to Terabyte</a>
+          <a class="botao botao-primario" href="https://fortnite.com/@terabyteworlds/0148-7776-4579" target="_blank" rel="noopener">Play in Fortnite</a>
+          <a class="botao botao-secundario" href="mailto:contact@terabyteworlds.com?subject=A%20world%20in%20Fortnite&amp;body=Hi%2C%20Terabyte!%20I%20have%20an%20idea%20for%20a%20world%20in%20Fortnite%20and%20I%20would%20like%20to%20talk.%0A%0AThe%20idea%3A%20">Start a project</a>
+        </div>
+        <div class="redes">
+          <p class="meta">Enter our world</p>
+          <ul>
+            <li><a href="https://www.instagram.com/terabyte_worlds" target="_blank" rel="noopener" data-rede="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://x.com/terabyte_worlds" target="_blank" rel="noopener" data-rede="x" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4h4.4l10.6 16h-4.4z"/><path d="M19.2 4l-6.1 6.9M10.9 13.1 4.8 20"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@terabyte.worlds" target="_blank" rel="noopener" data-rede="tiktok" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5v11a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3.5c.5 2.7 2.3 4.4 5 4.6"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@Terabyte-worlds" target="_blank" rel="noopener" data-rede="youtube" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5.8" width="18.4" height="12.4" rx="4"/><path d="M10.4 9.4v5.2l4.4-2.6z" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/terabyteworlds" target="_blank" rel="noopener" data-rede="linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8.2 10.6v5.6M11.8 16.2v-5.6M11.8 13.3c0-1.7 1-2.8 2.4-2.8s2.1 1 2.1 2.8v2.9"/><circle cx="8.2" cy="7.7" r="0.95" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://discord.gg/W5Gdaqq77R" target="_blank" rel="noopener" data-rede="discord" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.2c2.7-1 5.3-1 8 0 1.6 2.3 2.4 4.9 2.3 7.9-1.2.9-2.5 1.6-3.9 2l-.9-1.6M8 7.2c-1.6 2.3-2.4 4.9-2.3 7.9 1.2.9 2.5 1.6 3.9 2l.9-1.6M8.6 15.1c2.3.9 4.5.9 6.8 0"/><circle cx="9.7" cy="12.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.3" cy="12.3" r="1.05" fill="currentColor" stroke="none"/></svg></a></li>
+          </ul>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<a class="idioma-flutuante vidro" href="../../multiverse-gun-game/" lang="pt-BR" hreflang="pt-BR" aria-label="Mudar para português">PT</a>
-<a class="topo vidro" href="#" id="voltar-topo" aria-label="Back to top"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3.5M4 8.5 9 3.5l5 5"/></svg></a>
+<section class="secao" id="outros-mundos" aria-label="Other worlds">
+  <div class="conteudo outro-mundo">
+    <p class="meta">Other worlds</p>
+    <div data-roleta data-link-base="../" data-atual="gungame"></div>
+  </div>
+</section>
+</main>
+
+<a class="topo" href="#" id="voltar-topo" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></a>
 
 <footer class="rodape">
-  <div class="rodape-esq">
-    <img src="../../logo.svg" alt="" width="24" height="24" loading="lazy">
-    <span>Terabyte Worlds · 2026</span>
-  </div>
-  <p class="tagline">Discover your next world.</p>
-  <div class="rodape-dir">
-    <span class="idioma"><a href="../../multiverse-gun-game/" lang="pt-BR" hreflang="pt-BR">PT</a><span>/</span><span class="ativo">EN</span></span>
+  <div class="conteudo">
+    <div class="esq"><img src="../../logo.svg" alt="" width="22" height="22" loading="lazy"><span>© 2026 Terabyte Worlds</span></div>
+    <p class="tagline">Discover your next world.</p>
+    <div class="dir"><a href="../#mundos">Worlds</a><a href="#contato">Contact</a><a href="../../multiverse-gun-game/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../it/multiverse-gun-game/" lang="it" hreflang="it">Italiano</a></div>
   </div>
 </footer>
-
-<script>
-(() => {
-'use strict';
-
-/* ============================================================
-   COMPOSIÇÃO DA PÁGINA DO MUNDO — o próprio Multiverse Gun Game
-   (esfera com núcleo) grande, à direita, passando por trás do
-   painel de vidro; ao redor só corpos distantes. fx, fy: frações da viewport.
-   ============================================================ */
-const COMP_DESKTOP = [
-  { fx:0.76, fy:0.50, r:0.190, d:1.00, per:82, tipo:'nucleo', n:1400, halo:true },
-  { fx:0.94, fy:0.14, r:0.040, d:0.32, per:50, tipo:'cinturao',  n:260 },
-  { fx:0.56, fy:0.90, r:0.032, d:0.26, per:61, tipo:'esfera',    n:220 },
-  { fx:0.96, fy:0.84, r:0.045, d:0.34, per:70, tipo:'espiral',   n:420 },
-  { fx:0.58, fy:0.12, r:0.030, d:0.22, per:88, tipo:'latitudes', n:300 }
-];
-const COMP_MOBILE = [
-  { fx:0.70, fy:0.22, r:0.230, d:1.00, per:82, tipo:'nucleo', n:1100, halo:true },
-  { fx:0.16, fy:0.88, r:0.040, d:0.24, per:61, tipo:'esfera',    n:200 },
-  { fx:0.90, fy:0.78, r:0.045, d:0.30, per:50, tipo:'cinturao',  n:240 }
-];
-
-const FROST = [232,244,248];
-const STEEL = [74,85,104];
-const ELECTRIC = '#00F5FF';
-const CYAN = [0,245,255];
-const FOCAL = 4.0;
-const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-const SEMENTE = 20260830;
-const DENSIDADE_STARFIELD = 2600;
-
-const canvas = document.getElementById('campo-mundos');
-const regiao = document.getElementById('regiao-campo');
-const movReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const reduzido = false;   // giro lento é ambiente; movReduzido só desliga o parallax
-if(!canvas || !canvas.getContext) return;
-const ctx = canvas.getContext('2d');
-
-function prng(seed){
-  return function(){
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-let rand = prng(SEMENTE);
-
-/* ---------- geometrias ---------- */
-function esferaFib(n, raio = 1, achatarY = 1){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const y = 1 - (i / (n - 1)) * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const th = GOLDEN * i;
-    p[i] = { x: Math.cos(th) * r * raio, y: y * raio * achatarY, z: Math.sin(th) * r * raio };
-  }
-  return p;
-}
-function esferaLatitudes(n, bandas = 11){
-  const p = [];
-  for(let b = 0; b < bandas; b++){
-    const lat = -Math.PI / 2 + Math.PI * (b + 0.5) / bandas;
-    const y = Math.sin(lat), r = Math.cos(lat);
-    const qtd = Math.max(6, Math.round((n / bandas) * r * 1.5));
-    const off = rand() * Math.PI * 2;
-    for(let i = 0; i < qtd; i++){
-      const th = off + (i / qtd) * Math.PI * 2;
-      p.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r });
-    }
-  }
-  return p;
-}
-function espiral(n, voltas = 7){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const f = i / (n - 1);
-    const y = 1 - f * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const th = f * Math.PI * 2 * voltas;
-    p[i] = { x: Math.cos(th) * r, y, z: Math.sin(th) * r };
-  }
-  return p;
-}
-function cinturao(n, r0 = 1, esp = 0.06){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const th = rand() * Math.PI * 2;
-    const r = r0 * (0.9 + rand() * 0.22);
-    p[i] = { x: Math.cos(th) * r, y: (rand() - 0.5) * esp * 2, z: Math.sin(th) * r };
-  }
-  return p;
-}
-function esferaNucleo(n){
-  return esferaFib(Math.round(n * 0.62), 1).concat(esferaFib(Math.round(n * 0.38), 0.42));
-}
-function anel(n){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const th = rand() * Math.PI * 2;
-    const r = rand() < 0.55 ? 0.84 + rand() * 0.13 : 1.03 + rand() * 0.15;
-    p[i] = { x: Math.cos(th) * r, y: (rand() - 0.5) * 0.05, z: Math.sin(th) * r };
-  }
-  return p;
-}
-function montarPartes(c, n, anelN){
-  const P = [];
-  const add = (base, o = {}) => P.push(Object.assign({ base, escala:1, tiltX:-0.42, tiltZ:0.30, velMul:1, alphaMul:1, dotMul:1, acentos:null }, o));
-  switch(c.tipo){
-    case 'principal':
-      add(esferaFib(n), { acentos: new Set([0.11,0.34,0.58,0.87].map(f => Math.floor(n * f))) });
-      add(anel(anelN), { escala:c.anelEsc, tiltX:0.62, tiltZ:-0.18, velMul:0.55, alphaMul:0.68, dotMul:0.78 });
-      break;
-    case 'nucleo': {
-      const ext = Math.round(n * 0.62);
-      const ac = new Set([0.06,0.19,0.31,0.44,0.57,0.70,0.83,0.95].map(f => Math.floor(ext * f)));
-      add(esferaNucleo(n), { tiltX:-0.36, acentos: ac });
-      break;
-    }
-    case 'latitudes': add(esferaLatitudes(n), { tiltX:-0.28, tiltZ:0.44 }); break;
-    case 'espiral':   add(espiral(n), { tiltX:-0.2, tiltZ:0.5, dotMul:1.25 }); break;
-    case 'cinturao':
-      add(cinturao(n), { escala:1.25, tiltX:0.5, tiltZ:0.2, dotMul:0.9 });
-      add(esferaFib(Math.round(n * 0.35), 0.45), { alphaMul:0.9 });
-      break;
-    default: add(esferaFib(n));
-  }
-  return P;
-}
-
-/* ---------- cena ---------- */
-let W = 0, H = 0, dpr = 1, flut = 6;
-let mundos = [], estrelas = [], NEBULOSAS = [];
-const CAMADAS = [
-  { frac:0.50, r:[0.30,0.60], a:[0.10,0.26], drift:0.25, steel:0.75, par:0.010 },
-  { frac:0.32, r:[0.50,0.90], a:[0.20,0.45], drift:0.9,  steel:0.35, par:0.026 },
-  { frac:0.18, r:[0.70,1.25], a:[0.35,0.75], drift:2.2,  steel:0.10, par:0.050 }
-];
-
-function construir(){
-  W = window.innerWidth; H = window.innerHeight;
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-  const q = W < 700 ? 0.4 : (W <= 1100 ? 0.7 : 1);
-  const comp = W >= 1024 ? COMP_DESKTOP : COMP_MOBILE;
-  const base = Math.min(W, H, W >= 1024 ? 1000 : 520);
-  flut = W < 1024 ? 4 : 6;
-  rand = prng(SEMENTE);
-
-  mundos = comp.slice().sort((a, b) => a.d - b.d).map(c => {
-    const n = Math.max(60, Math.round(c.n * q));
-    const anelN = c.anelN ? Math.max(60, Math.round(c.anelN * q)) : 0;
-    const partes = montarPartes(c, n, anelN);
-    const total = partes.reduce((s, p) => s + p.base.length, 0);
-    const mix = (1 - c.d) * 0.85;
-    const rgb = FROST.map((v, i) => Math.round(v + (STEEL[i] - v) * mix));
-    return {
-      ...c, partes, rgb, rPx: c.r * base,
-      prefixo: `rgba(${rgb[0]},${rgb[1]},${rgb[2]},`,
-      grow:1, dim:1, lit:0,
-      buf: Array.from({ length: total }, () => ({ sx:0, sy:0, tam:0, a:0, z:0, aceso:false, mix:0 })),
-      spin: rand() * Math.PI * 2, vel: (Math.PI * 2) / c.per,
-      fase: rand() * Math.PI * 2, flutW: (Math.PI * 2) / (22 + rand() * 20),
-      alpha: 0.16 + c.d * 0.84, dot: (0.8 + c.d * 0.9) * (W < 700 ? 1.05 : 1),
-      sx:0, sy:0
-    };
-  });
-
-  const total = Math.round((W * H) / DENSIDADE_STARFIELD);
-  estrelas = [];
-  for(const cam of CAMADAS){
-    const nc = Math.round(total * cam.frac);
-    for(let i = 0; i < nc; i++){
-      const c = rand() < cam.steel ? STEEL : FROST;
-      estrelas.push({
-        x: rand() * W, y: rand() * H,
-        r: cam.r[0] + rand() * (cam.r[1] - cam.r[0]),
-        a: cam.a[0] + rand() * (cam.a[1] - cam.a[0]),
-        drift: cam.drift * (0.7 + rand() * 0.6), par: cam.par,
-        prefixo: `rgba(${c[0]},${c[1]},${c[2]},`,
-        fase: rand() * Math.PI * 2, freq: 0.2 + rand() * 0.6
-      });
-    }
-  }
-  NEBULOSAS = [
-    { x:0.74, y:0.50, r:0.48, cor:'18,48,84',  a:0.22, par:0.02 },
-    { x:0.36, y:0.20, r:0.34, cor:'0,153,204', a:0.06, par:0.04 },
-    { x:0.90, y:0.82, r:0.30, cor:'26,32,56',  a:0.16, par:0.06 },
-    { x:0.14, y:0.32, r:0.26, cor:'30,40,64',  a:0.12, par:0.05 }
-  ];
-}
-
-/* ---------- parallax ---------- */
-const ptr = { x:-1e4, y:-1e4, ativo:false };
-const par = { x:0, y:0 };
-window.addEventListener('mousemove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.ativo = true; }, { passive:true });
-document.addEventListener('mouseleave', () => { ptr.ativo = false; });
-
-/* ---------- fundo ---------- */
-function fundoBase(c){
-  c.save(); c.translate(0.68 * W, 0.45 * H); c.scale(1.20 * W, 0.90 * H);
-  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-  g.addColorStop(0.00, '#101a30'); g.addColorStop(0.55, '#0A0E1A'); g.addColorStop(1.00, '#06090F');
-  c.fillStyle = g; c.fillRect(-2, -2, 4, 4); c.restore();
-}
-function nebulosa(c, t){
-  for(let i = 0; i < NEBULOSAS.length; i++){
-    const n = NEBULOSAS[i];
-    const deriva = Math.sin(t * 0.05 + i) * (W * 0.01);
-    c.save(); c.translate(n.x * W + deriva + par.x * W * n.par, n.y * H + par.y * H * n.par); c.scale(W * n.r, H * n.r * 2.1);
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-    g.addColorStop(0, `rgba(${n.cor},${n.a})`); g.addColorStop(1, `rgba(${n.cor},0)`);
-    c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore();
-  }
-}
-function starfield(c, t){
-  for(const e of estrelas){
-    const x = (((e.x + t * e.drift + par.x * W * e.par) % (W + 10)) + W + 10) % (W + 10) - 5;
-    const y = e.y + par.y * H * e.par;
-    const tw = 0.6 + 0.4 * Math.sin(t * e.freq + e.fase);
-    c.fillStyle = e.prefixo + (e.a * tw).toFixed(3) + ')';
-    c.beginPath(); c.arc(x, y, e.r, 0, Math.PI * 2); c.fill();
-  }
-}
-function vinheta(c){
-  const g = c.createLinearGradient(0, 0, W, 0);
-  g.addColorStop(0.00, 'rgba(6,9,15,0.72)'); g.addColorStop(0.17, 'rgba(6,9,15,0)');
-  g.addColorStop(0.83, 'rgba(6,9,15,0)'); g.addColorStop(1.00, 'rgba(6,9,15,0.72)');
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
-}
-function halo(c, m){
-  const R = m.rPx * m.grow;
-  const g = c.createRadialGradient(m.sx, m.sy, R * 0.6, m.sx, m.sy, R * 1.9);
-  g.addColorStop(0, 'rgba(0,153,204,0.16)'); g.addColorStop(1, 'rgba(0,153,204,0)');
-  c.fillStyle = g; c.fillRect(m.sx - R * 2, m.sy - R * 2, R * 4, R * 4);
-}
-
-/* ---------- mundos ---------- */
-function desenharMundo(c, m, t){
-  const spinBase = m.spin + t * m.vel;
-  const mx = m.sx, cy = m.sy;
-  const buf = m.buf;
-  let k = 0;
-
-  const ativo = focado === m;
-  m.grow += ((ativo ? 1.08 : 1) - m.grow) * 0.08;
-  m.dim  += (((focado && !ativo) ? 0.55 : 1) - m.dim) * 0.08;
-  m.lit  += ((ativo ? 1 : 0) - m.lit) * 0.1;
-  const lente = ativo && ptr.ativo;
-  const lensR = m.rPx * m.grow * 0.55, lensF = 0.55;
-
-  for(const parte of m.partes){
-    const spin = spinBase * parte.velMul;
-    const cs = Math.cos(spin), sn = Math.sin(spin);
-    const cx1 = Math.cos(parte.tiltX), sx1 = Math.sin(parte.tiltX);
-    const cz1 = Math.cos(parte.tiltZ), sz1 = Math.sin(parte.tiltZ);
-    const R = m.rPx * m.grow * parte.escala;
-    const base = parte.base;
-    for(let i = 0; i < base.length; i++){
-      const p = base[i];
-      const x1 =  p.x * cs + p.z * sn;
-      const z1 = -p.x * sn + p.z * cs;
-      const y2 =  p.y * cx1 - z1 * sx1;
-      const z2 =  p.y * sx1 + z1 * cx1;
-      const x3 =  x1 * cz1 - y2 * sz1;
-      const y3 =  x1 * sz1 + y2 * cz1;
-      const persp = FOCAL / (FOCAL - z2);
-      const depth = (z2 + 1) / 2;
-      const o = buf[k++];
-      o.sx = mx + x3 * R * persp;
-      o.sy = cy - y3 * R * persp;
-      o.tam = m.dot * (0.55 + 0.9 * depth) * persp * parte.dotMul;
-      o.a  = (0.10 + 0.9 * Math.pow(depth, 1.4)) * m.alpha * parte.alphaMul * m.dim;
-      o.z  = z2 * parte.escala;
-      o.aceso = !!(parte.acentos && parte.acentos.has(i) && depth > 0.5);
-      o.mix = 0;
-      if(lente){
-        const ddx = o.sx - ptr.x, ddy = o.sy - ptr.y;
-        const dist = Math.sqrt(ddx * ddx + ddy * ddy);
-        if(dist < lensR){
-          const f = 1 - dist / lensR;
-          const push = f * f * lensF;
-          o.sx += ddx * push; o.sy += ddy * push;
-          o.tam *= 1 + f * 1.7;
-          o.a = Math.min(1, o.a + f * 0.35);
-          o.mix = f;
-        }
-      }
-    }
-  }
-  buf.sort((a, b) => a.z - b.z);
-  const suave = m.d < 0.5;
-  if(suave){ c.shadowColor = m.prefixo + '0.9)'; c.shadowBlur = 4; }
-  for(let i = 0; i < buf.length; i++){
-    const o = buf[i];
-    if(o.aceso){
-      c.fillStyle = ELECTRIC; c.shadowColor = ELECTRIC; c.shadowBlur = 10;
-      c.globalAlpha = Math.min(1, o.a * 1.2);
-      c.beginPath(); c.arc(o.sx, o.sy, Math.max(0.4, o.tam * 1.3), 0, Math.PI * 2); c.fill();
-      c.shadowBlur = suave ? 4 : 0; if(suave) c.shadowColor = m.prefixo + '0.9)';
-      c.globalAlpha = 1;
-    } else if(o.mix > 0.02){
-      const r = Math.round(m.rgb[0] + (CYAN[0] - m.rgb[0]) * o.mix);
-      const g = Math.round(m.rgb[1] + (CYAN[1] - m.rgb[1]) * o.mix);
-      const b = Math.round(m.rgb[2] + (CYAN[2] - m.rgb[2]) * o.mix);
-      c.fillStyle = `rgba(${r},${g},${b},${o.a.toFixed(3)})`;
-      c.beginPath(); c.arc(o.sx, o.sy, Math.max(0.35, o.tam), 0, Math.PI * 2); c.fill();
-    } else {
-      c.fillStyle = m.prefixo + o.a.toFixed(3) + ')';
-      c.beginPath(); c.arc(o.sx, o.sy, Math.max(0.35, o.tam), 0, Math.PI * 2); c.fill();
-    }
-  }
-  c.shadowBlur = 0;
-}
-
-let focado = null;
-function atualizarFoco(){
-  focado = null;
-  if(!ptr.ativo || !window.matchMedia('(hover:hover)').matches) return;
-  let melhor = null, dMin = Infinity;
-  for(const m of mundos){
-    if(m.d < 0.6) continue;                       // só os corpos próximos reagem
-    const dx = ptr.x - m.sx, dy = ptr.y - m.sy;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    if(dist < m.rPx * 1.15 && dist < dMin){ dMin = dist; melhor = m; }
-  }
-  focado = melhor;
-}
-function desenhar(t){
-  atualizarFoco();
-  const alvoX = (ptr.ativo && !movReduzido) ? (ptr.x / W - 0.5) : 0;
-  const alvoY = (ptr.ativo && !movReduzido) ? (ptr.y / H - 0.5) : 0;
-  par.x += (alvoX - par.x) * 0.06;
-  par.y += (alvoY - par.y) * 0.06;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  fundoBase(ctx); nebulosa(ctx, t); starfield(ctx, t);
-  // os mundos acompanham a hero: sobem com a rolagem e saem de cena
-  const desloc = window.scrollY * 0.6;
-  for(const m of mundos){
-    m.sx = m.fx * W + par.x * W * 0.01 * m.d;
-    m.sy = m.fy * H - desloc + par.y * H * 0.01 * m.d + Math.sin(t * m.flutW + m.fase) * flut * m.d;
-    const lim = m.rPx * 2;
-    if(m.sy + lim < 0 || m.sy - lim > H) continue;
-    if(m.halo) halo(ctx, m);
-    desenharMundo(ctx, m, t);
-  }
-  vinheta(ctx);
-}
-
-/* ---------- loop e orçamento ---------- */
-let tempo = reduzido ? 8 : 0;
-let ultimo = 0, raf = 0, rodando = false, naTela = true;
-function loop(agora){
-  if(!rodando) return;
-  const dt = Math.min((agora - ultimo) / 1000, 0.05);
-  ultimo = agora; tempo += dt;
-  desenhar(tempo);
-  raf = requestAnimationFrame(loop);
-}
-function iniciarLoop(){
-  if(rodando || reduzido || document.hidden || !naTela) return;
-  rodando = true; ultimo = performance.now(); raf = requestAnimationFrame(loop);
-}
-function pararLoop(){ rodando = false; cancelAnimationFrame(raf); }
-
-if('IntersectionObserver' in window && regiao){
-  new IntersectionObserver(entradas => {
-    naTela = entradas[0].isIntersecting;
-    if(naTela) iniciarLoop(); else pararLoop();
-  }, { threshold: 0 }).observe(regiao);
-}
-document.addEventListener('visibilitychange', () => { if(document.hidden) pararLoop(); else iniciarLoop(); });
-
-let agendado = false;
-function aoRedimensionar(){
-  if(agendado) return;
-  agendado = true;
-  requestAnimationFrame(() => {
-    agendado = false;
-    const w = window.innerWidth, h = window.innerHeight;
-    if(w !== W || Math.abs(h - H) > 120){ construir(); if(reduzido) desenhar(tempo); }
-  });
-}
-window.addEventListener('resize', aoRedimensionar);
-window.addEventListener('orientationchange', () => setTimeout(aoRedimensionar, 250));
-
-construir();
-if(reduzido){
-  desenhar(tempo);
-  let pend = false;
-  window.addEventListener('scroll', () => {
-    if(pend) return;
-    pend = true;
-    requestAnimationFrame(() => { pend = false; desenhar(tempo); });
-  }, { passive:true });
-} else {
-  iniciarLoop();
-}
-
-/* ---------- fade das seções ---------- */
-const alvos = document.querySelectorAll('.fade');
-if(reduzido || !('IntersectionObserver' in window)){
-  alvos.forEach(el => el.classList.add('visto'));
-} else {
-  const io = new IntersectionObserver((entradas, obs) => {
-    for(const e of entradas){ if(e.isIntersecting){ e.target.classList.add('visto'); obs.unobserve(e.target); } }
-  }, { threshold: 0.15 });
-  alvos.forEach(el => io.observe(el));
-}
-})();
-</script>
-
-<script>
-(function(){
-  const b = document.getElementById('voltar-topo');
-  if(!b) return;
-  const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pend = false;
-  const check = () => { pend = false; b.classList.toggle('ativo', window.scrollY > window.innerHeight * 0.8); };
-  window.addEventListener('scroll', () => { if(!pend){ pend = true; requestAnimationFrame(check); } }, { passive:true });
-  check();
-  b.addEventListener('click', e => {
-    e.preventDefault();
-    window.scrollTo({ top:0, behavior: suave ? 'smooth' : 'auto' });
-    if(history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-  });
-})();
-</script>
 </body>
 </html>

@@ -3,1612 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terabyte Worlds — we build places inside Fortnite</title>
-<meta name="description" content="Fortnite is full of activities and empty of places. We build the places: worlds where progression never resets and your advantage is only worth what another player will pay for it.">
+<title>Terabyte Worlds · a world-building studio for Fortnite and UEFN</title>
+<meta name="description" content="Terabyte Worlds designs, builds and runs worlds inside Fortnite with UEFN: space, custom art, Verse systems and live operations after launch.">
 <link rel="canonical" href="https://terabyteworlds.com/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://terabyteworlds.com/">
 <link rel="alternate" hreflang="en" href="https://terabyteworlds.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://terabyteworlds.com/">
-
+<link rel="alternate" hreflang="it" href="https://terabyteworlds.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://terabyteworlds.com/en/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="it_IT">
 <meta property="og:site_name" content="Terabyte Worlds">
-<meta property="og:title" content="Terabyte Worlds — we build places inside Fortnite">
-<meta property="og:description" content="Fortnite is full of activities and empty of places. We build the places: worlds where progression never resets and your advantage is only worth what another player will pay for it.">
+<meta property="og:title" content="Terabyte Worlds · ideas become worlds inside Fortnite">
+<meta property="og:description" content="A UEFN creation studio. Discover your next world.">
 <meta property="og:url" content="https://terabyteworlds.com/en/">
-<meta property="og:image" content="https://terabyteworlds.com/og-home.jpg">
+<meta property="og:image" content="https://terabyteworlds.com/img/og/home-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Terabyte Worlds — we build places inside Fortnite">
-<meta name="twitter:description" content="Fortnite is full of activities and empty of places. We build the places: worlds where progression never resets and your advantage is only worth what another player will pay for it.">
-<meta name="twitter:image" content="https://terabyteworlds.com/og-home.jpg">
-
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png">
-<meta name="theme-color" content="#0A0E1A">
-
+<meta name="theme-color" content="#090c14">
 <link rel="preload" href="../fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-
 <script>document.documentElement.className = 'js';</script>
-
-<style>
-/* fontes auto-hospedadas: 2 arquivos variaveis, mesma origem, sem requisicao bloqueante ao Google */
-@font-face{ font-family:'Space Grotesk'; font-style:normal; font-weight:300 700; font-display:swap;
-  src:url(../fonts/space-grotesk-latin-var.woff2) format('woff2'); }
-@font-face{ font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap;
-  src:url(../fonts/inter-latin-var.woff2) format('woff2'); }
-:root{
-  --deep-space:#0A0E1A;
-  --void:#06090F;
-  --raised:#0C1120;
-  --frost:#E8F4F8;
-  --ash:#9AAAB8;
-  --steel:#4A5568;
-  --electric:#00F5FF;
-  --signal:#0099CC;
-  --linha-signal:rgba(0,153,204,0.30);
-
-  --font-title:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-
-  --pad:20px;
-  --gap-secao:64px;
-  --h-cab:72px;
-  --linha:32px;
-
-  /* movimento: entradas com ease-out (desacelera ao chegar), hover curto, saída mais rápida que a entrada */
-  --ease-out:cubic-bezier(0.22,1,0.36,1);
-  --ease-inout:cubic-bezier(0.65,0,0.35,1);
-  --t-hover:200ms;
-  --t-entrada:800ms;
-  --t-revela:700ms;
-
-  /* vidro (liquid glass) — usado no cabeçalho, painel da hero e etiquetas dos mundos */
-  --vidro-bg:rgba(10,14,26,0.46);
-  --vidro-borda:rgba(232,244,248,0.10);
-  --vidro-brilho:inset 0 1px 0 rgba(232,244,248,0.12);
-}
-@media (min-width:640px){ :root{ --pad:32px; } }
-@media (min-width:1024px){ :root{ --pad:64px; --gap-secao:112px; --linha:48px; } }
-
-*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-
-html{
-  overflow-x:hidden; overflow-x:clip; -webkit-text-size-adjust:100%;
-  scroll-behavior:smooth;
-  scrollbar-color:rgba(0,153,204,0.45) var(--void);
-  scrollbar-width:thin;
-}
-::selection{ background:var(--electric); color:var(--deep-space); }
-
-body{
-  min-height:100vh;
-  overflow-x:hidden; overflow-x:clip;
-  background:radial-gradient(ellipse 120% 90% at 68% 45%, #0E1526 0%, var(--deep-space) 55%, var(--void) 100%);
-  color:var(--frost);
-  font-family:var(--font-body);
-  font-size:16px;
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-}
-@media (max-width:639px){ body{ font-size:15px; } }
-
-a{ color:inherit; text-decoration:none; transition:color 150ms ease; }
-a:hover{ color:var(--electric); }
-:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-img{ display:block; max-width:100%; height:auto; }
-
-/* ---------- tipografia ---------- */
-h1,h2,h3{ text-wrap:balance; }
-h1{
-  font-family:var(--font-title); font-weight:700;
-  font-size:clamp(34px,5.4vw,60px); line-height:1.05; letter-spacing:-0.015em;
-  color:var(--frost);
-}
-h2{
-  font-family:var(--font-title); font-weight:700;
-  font-size:clamp(26px,3.2vw,40px); line-height:1.12; color:var(--frost);
-}
-h3{
-  font-family:var(--font-title); font-weight:500;
-  font-size:21px; line-height:1.3; color:var(--electric);
-}
-.lead{
-  font-family:var(--font-title); font-weight:400;
-  font-size:clamp(17px,2vw,22px); line-height:1.45; max-width:56ch; color:var(--frost);
-}
-p{ max-width:66ch; text-wrap:pretty; }
-.etiqueta{
-  font-family:var(--font-body); font-weight:500;
-  font-size:11px; line-height:1.6; letter-spacing:0.14em; text-transform:uppercase;
-  color:var(--ash); max-width:none; font-variant-numeric:tabular-nums;
-}
-@media (min-width:640px){ .etiqueta{ font-size:12px; } }
-.etiqueta-secao{
-  color:var(--electric); font-family:var(--font-title); font-weight:500;
-  font-size:clamp(14px, 1.1vw, 16px); letter-spacing:0.16em;
-}
-
-/* ---------- vidro ---------- */
-.vidro{
-  background:var(--vidro-bg);
-  -webkit-backdrop-filter:blur(22px) saturate(1.3);
-  backdrop-filter:blur(22px) saturate(1.3);
-  border:1px solid var(--vidro-borda);
-  box-shadow:var(--vidro-brilho);
-}
-
-/* ---------- canvas de fundo ---------- */
-#campo-mundos{
-  position:fixed; inset:0; width:100%; height:100%;
-  z-index:0; display:block; pointer-events:none;
-}
-.no-js #campo-mundos{ display:none; }
-
-/* ---------- cabeçalho flutuante ---------- */
-.cabecalho{
-  position:sticky; top:12px; z-index:10;
-  margin:12px var(--pad) 0;
-  height:60px; padding:0 16px 0 20px;
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  border-radius:14px;
-}
-@media (min-width:640px){ .cabecalho{ top:16px; margin-top:16px; height:64px; padding:0 20px 0 24px; } }
-.marca{ display:flex; align-items:center; gap:14px; color:var(--frost); }
-.marca img{ height:28px; width:auto; }
-.wordmark{
-  font-family:var(--font-title); font-size:15px; letter-spacing:0.14em;
-  line-height:1; white-space:nowrap; color:var(--frost);
-}
-@media (min-width:640px){ .wordmark{ font-size:17px; } }
-.wordmark b{ font-weight:700; }
-.wordmark span{ font-weight:400; }
-.nav{ display:flex; align-items:center; flex-wrap:nowrap; gap:20px; }
-@media (min-width:1200px){ .nav{ gap:28px; } }
-.nav a,.nav span{ font-family:var(--font-body); font-weight:500; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; }
-.nav a{ color:var(--frost); white-space:nowrap; }
-.nav a:hover{ color:var(--electric); }
-.idioma{ display:flex; flex:none; gap:8px; color:var(--ash); padding-left:20px; border-left:1px solid var(--linha-signal); }
-.idioma .ativo{ color:var(--frost); }
-.idioma a{ color:var(--ash); }
-
-/* ---------- hero ---------- */
-.hero{
-  position:relative; z-index:1; overflow-x:clip;
-  min-height:calc(100vh - var(--h-cab));
-  min-height:calc(100svh - var(--h-cab));
-  display:flex; flex-direction:column; justify-content:center;
-  padding:48px var(--pad) 120px;
-}
-/* ---------- esfera de imagens (canto superior direito do painel) ---------- */
-.esfera-cena{
-  --R:clamp(150px, 20vw, 460px);          /* raio da esfera — cresce com a tela até 460px */
-  position:absolute; inset:0; z-index:1; pointer-events:none; overflow:visible;
-}
-/* centro da esfera: 1/3 do diâmetro fica atrás do painel (largura máx. 760px), um pouco acima do meio */
-.esfera-ancora{
-  position:absolute; width:0; height:0;
-  left:calc(100% - var(--pad) - var(--R) * 0.35); top:14%;
-  perspective:1500px; perspective-origin:50% 50%;
-}
-@media (min-width:1024px){
-  /* raio cresce com o espaço livre à direita do painel: mantém 1/3 atrás do vidro e alcança a margem direita em telas largas */
-  .esfera-cena{ --R:clamp(200px, min(calc((100vw - 760px - var(--pad) * 2) / 1.55), 34vh), 560px); }
-  .esfera-ancora{
-    left:max(calc(var(--pad) + min(760px, 100% - var(--pad) * 2) + var(--R) * 0.62), calc(100% - var(--pad) - var(--R) * 1.08));
-    top:max(calc(var(--R) * 1.0), calc(50% - var(--R) * 0.38));
-  }
-}
-.esfera-brilho{
-  position:absolute; left:50%; top:50%; width:calc(var(--R) * 2.5); height:calc(var(--R) * 2.5);
-  transform:translate(-50%,-50%); border-radius:50%;
-  background:radial-gradient(circle, rgba(0,153,204,0.20) 0%, rgba(0,153,204,0.07) 42%, rgba(0,153,204,0) 70%);
-}
-.esfera-canvas{
-  position:absolute; left:50%; top:50%;
-  width:calc(var(--R) * 2.9); height:calc(var(--R) * 2.9);
-  transform:translate(-50%,-50%);
-  display:block; pointer-events:auto;
-}
-.no-js .esfera-cena{ display:none; }
-@media (max-width:1023px){ .esfera-cena{ opacity:0.6; } }
-
-.hero-painel{
-  position:relative; z-index:2; max-width:760px;
-  padding:clamp(24px,4vw,40px);
-  border-radius:20px;
-  display:flex; flex-direction:column; gap:24px;
-  box-shadow:var(--vidro-brilho), inset 0 -1px 0 rgba(0,153,204,0.18);
-}
-.hero-painel .etiqueta{ color:var(--electric); display:flex; align-items:center; gap:16px; }
-.hero-painel .etiqueta::before{ content:''; width:24px; height:1px; background:currentColor; }
-.acoes{ display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
-.botao{
-  display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 24px;
-  border-radius:10px; font-family:var(--font-title); font-weight:500; font-size:15px; line-height:1;
-  text-decoration:none; will-change:transform; white-space:nowrap; flex:0 0 auto;
-  transition:background-color var(--t-hover) var(--ease-out), border-color var(--t-hover) var(--ease-out),
-             color var(--t-hover) var(--ease-out), transform var(--t-hover) var(--ease-out),
-             box-shadow var(--t-hover) var(--ease-out);
-}
-.botao .seta{ display:inline-block; transition:transform var(--t-hover) var(--ease-out); }
-.botao-primario{ background:var(--electric); border:1px solid var(--electric); color:var(--deep-space); box-shadow:0 0 0 0 rgba(0,245,255,0); }
-.botao-secundario{ background:rgba(232,244,248,0.06); border:1px solid rgba(232,244,248,0.14); color:var(--frost); box-shadow:0 0 0 0 rgba(0,0,0,0); }
-@media (hover:hover){
-  .botao:hover{ transform:translateY(-2px); }
-  .botao-primario:hover{ background:var(--frost); border-color:var(--frost); color:var(--deep-space); box-shadow:0 10px 24px -10px rgba(232,244,248,0.35); }
-  .botao-secundario:hover{ box-shadow:0 10px 24px -12px rgba(0,0,0,0.6); }
-  .botao:hover .seta{ transform:translateX(4px); }
-  .botao:hover .seta-baixo{ transform:translateY(3px); }
-}
-.botao:active{ transform:translateY(0) scale(0.985); transition-duration:80ms; }
-.botao:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-
-.hero-rodape{
-  position:absolute; left:0; right:0; bottom:32px;
-  width:max-content; margin:0 auto; padding:16px 24px;
-  display:flex; flex-direction:column; align-items:center; gap:8px;
-  color:var(--ash);
-  font-family:var(--font-title); font-weight:500; font-size:13px;
-  letter-spacing:0.16em; text-transform:uppercase; line-height:1;
-}
-@media (min-width:640px){ .hero-rodape{ font-size:14px; bottom:48px; } }
-.hero-rodape:hover,.hero-rodape:focus-visible{ color:var(--electric); }
-.hero-rodape svg{ display:block; width:40px; height:24px; overflow:visible; }
-.js .hero-rodape svg{ animation:acenar 2400ms ease-in-out infinite; }
-@keyframes acenar{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
-
-.js .hero-painel{ animation:entrar-painel 900ms var(--ease-out) both; }
-.js .entra{ animation:entrar var(--t-entrada) var(--ease-out) 200ms both; }
-.js .entra-2{ animation-delay:300ms; }
-.js .entra-3{ animation-delay:400ms; }
-.js .entra-4{ animation-delay:520ms; }
-.js .hero-rodape{ animation:entrar var(--t-entrada) var(--ease-out) 900ms both; }
-.js .esfera-cena{ animation:entrar-esfera 1400ms var(--ease-out) 300ms both; }
-@keyframes entrar{ from{ opacity:0; transform:translateY(18px); } }
-@keyframes entrar-painel{ from{ opacity:0; transform:translateY(24px) scale(0.985); } }
-@keyframes entrar-esfera{ from{ opacity:0; transform:scale(0.92); } }
-
-/* ---------- 01 · galáxia ---------- */
-.galaxia{
-  position:relative; z-index:1;
-  min-height:100vh;
-  display:flex; flex-direction:column;
-  padding:var(--gap-secao) 0 64px;
-}
-.galaxia-cabeca{
-  position:relative; margin:0 var(--pad) 24px;
-  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 32px;
-}
-.galaxia-cabeca .bloco{ display:flex; flex-direction:column; gap:12px; }
-.galaxia-cabeca .dica{ color:var(--ash); font-size:14px; max-width:36ch; }
-
-.campo{ position:relative; flex:1 1 auto; min-height:88vh; margin-top:48px; }
-@media (min-width:1024px){ .campo{ min-height:64vh; margin-top:0; } }
-
-/* O <a> cobre o disco do mundo: caixa de 2r, centrada em (fx, fy) do campo.
-   Posição e --r vêm do JS, a partir do mesmo array que alimenta o canvas. */
-.mundo{
-  --r:48px;
-  position:absolute;
-  width:calc(var(--r) * 2); height:calc(var(--r) * 2);
-  min-width:44px; min-height:44px;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  color:var(--frost);
-  transition:opacity 250ms ease;
-}
-.mundo .linha{
-  position:absolute; left:50%; bottom:100%;
-  width:1px; height:var(--linha); background:rgba(0,153,204,0.6);
-  transition:opacity 150ms ease;
-}
-.mundo .linha::before{
-  content:''; position:absolute; left:50%; bottom:-3px;
-  width:5px; height:5px; border-radius:50%; background:var(--electric);
-  transform:translateX(-50%);
-}
-.mundo.pos-baixo .linha{ bottom:auto; top:100%; }
-.mundo.pos-baixo .linha::before{ bottom:auto; top:-3px; }
-
-/* etiqueta em vidro */
-.mundo .rotulo{
-  position:absolute; left:50%; bottom:calc(100% + var(--linha));
-  display:flex; flex-direction:column; align-items:flex-start; gap:4px;
-  padding:14px 18px; border-radius:12px; white-space:nowrap; text-align:left;
-  background:rgba(10,14,26,0.5);
-  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
-  border:1px solid var(--vidro-borda); box-shadow:var(--vidro-brilho);
-  transition:opacity 250ms ease, border-color 250ms ease;
-}
-.mundo .rotulo .nome{
-  font-family:var(--font-title); font-weight:500; font-size:13px;
-  letter-spacing:0.12em; line-height:1.3; text-transform:uppercase; color:var(--frost);
-}
-@media (min-width:640px){ .mundo .rotulo .nome{ font-size:15px; } }
-.mundo .rotulo .estado{ color:var(--ash); }
-.mundo .rotulo .entrar{ color:var(--electric); margin-top:6px; }
-.mundo.lado-esq .rotulo{ left:auto; right:50%; align-items:flex-end; text-align:right; }
-.mundo.pos-baixo .rotulo{ bottom:auto; top:calc(100% + var(--linha)); }
-/* etiquetas escondidas por padrão: aparecem no hover (mouse) ou quando o mundo entra na tela (toque) */
-.js .mundo .linha,.js .mundo .rotulo{ opacity:0; }
-@media (hover:hover){
-  .js .mundo:hover .linha,.js .mundo:hover .rotulo,
-  .js a.mundo:focus-visible .linha,.js a.mundo:focus-visible .rotulo{ opacity:1; }
-}
-@media (hover:none){
-  .js .mundo.visivel .linha,.js .mundo.visivel .rotulo{ opacity:1; }
-}
-a.mundo:hover .rotulo,a.mundo:focus-visible .rotulo{ border-color:rgba(0,245,255,0.55); }
-a.mundo:hover .rotulo .estado{ color:var(--frost); }
-
-/* mundos futuros: apagados; etiqueta "em exploração" só no hover */
-.mundo.futuro{ color:var(--ash); cursor:default; }
-.mundo.futuro .rotulo{ padding:8px 12px; border-radius:8px; }
-.mundo.futuro .rotulo .nome{ font-size:12px; color:var(--ash); }
-
-/* ao focar um mundo, os outros recuam */
-.campo:has(.mundo:hover) .mundo:not(:hover),
-.campo:has(a.mundo:focus-visible) a.mundo:not(:focus-visible){ opacity:0.45; }
-
-.galaxia-pe{
-  position:relative; margin:32px var(--pad) 0; padding-top:16px;
-  display:flex; justify-content:center; align-items:center; gap:16px;
-}
-.seta-secao{
-  display:grid; place-items:center; width:52px; height:52px; border-radius:50%;
-  font-size:24px; line-height:1; text-decoration:none;
-  color:var(--electric); border:1px solid rgba(0,153,204,0.55);
-  background:rgba(10,14,26,0.5); backdrop-filter:blur(8px);
-  transition:color .25s, border-color .25s, background .25s, transform .25s;
-}
-.seta-secao:hover{ color:var(--frost); border-color:var(--electric); background:rgba(0,153,204,0.22); transform:translateY(3px); }
-.galaxia-pe a:not(.seta-secao){ color:var(--ash); }
-.galaxia-pe a:not(.seta-secao):hover{ color:var(--electric); }
-
-.no-js .campo{ min-height:0; padding:0 var(--pad); display:flex; flex-direction:column; gap:24px; }
-.no-js .mundo{ position:static; transform:none; width:auto; height:auto; }
-.no-js .mundo .linha{ display:none; }
-.no-js .mundo .rotulo{ position:static; padding:0; background:none; border:0; box-shadow:none; }
-.no-js .mundo .linha,.no-js .mundo .rotulo{ opacity:1; }
-
-/* ---------- seções opacas (02 → 04) ---------- */
-.secao{
-  position:relative; z-index:1;
-  background:var(--deep-space);
-  padding:var(--gap-secao) var(--pad);
-  scroll-margin-top:96px;
-}
-/* transição da galáxia para o conteúdo: o fundo opaco surge em degradê, não em corte */
-#construimos{
-  background:linear-gradient(to bottom, rgba(10,14,26,0) 0%, var(--deep-space) 220px);
-  padding-top:calc(var(--gap-secao) + 96px);
-}
-.secao-alt{ background:linear-gradient(to bottom, var(--deep-space) 0%, var(--raised) 240px, var(--raised) 100%); }
-.secao-contato{ background:linear-gradient(to bottom, var(--raised) 0%, var(--void) 260px, var(--void) 100%); }
-.secao-residencia{ background:var(--raised); }
-
-/* residência: dois blocos alinhados pelo topo, alturas desiguais por design */
-.residencia-blocos{ display:grid; gap:32px; align-items:start; }
-@media (min-width:900px){ .residencia-blocos{ grid-template-columns:1fr 1fr; gap:64px; } }
-.bloco-troca h3{
-  font-family:var(--font-title); font-size:11px; font-weight:500;
-  letter-spacing:0.14em; text-transform:uppercase; color:var(--electric);
-  padding-bottom:16px; border-bottom:1px solid var(--linha-signal);
-}
-.lista-troca{ list-style:none; display:flex; flex-direction:column; }
-.lista-troca li{
-  padding:20px 0 20px 28px; position:relative;
-  border-bottom:1px solid rgba(0,153,204,0.14);
-  text-wrap:pretty;
-}
-.lista-troca li::before{
-  content:''; position:absolute; left:0; top:29px;
-  width:12px; height:1px; background:var(--signal);
-}
-.residencia-pe{ margin-top:56px; }
-.midia{ max-width:1440px; margin:0 auto; }
-.secao-cabeca{
-  display:flex; align-items:center; gap:16px;
-  margin-bottom:32px;
-}
-.secao-cabeca::before{ content:''; width:40px; height:1px; background:var(--electric); }
-.secao h2{ margin-bottom:48px; max-width:24ch; }
-.leitura{ max-width:720px; }
-.leitura p + p{ margin-top:24px; }
-.leitura-abaixo{ margin-top:32px; }
-@media (min-width:1024px){
-  .duas-colunas{ display:grid; grid-template-columns:7fr 5fr; gap:64px; align-items:start; }
-  .duas-colunas .leitura-abaixo{ margin-top:0; }
-}
-/* imagem da seção 03: cresce com brilho ciano atrás no hover */
-.duas-colunas .moldura{ position:relative; isolation:isolate; }
-.duas-colunas .moldura::after{
-  content:''; position:absolute; inset:0 0 auto 0; aspect-ratio:16/9; z-index:-1; border-radius:8px; pointer-events:none;
-  background:radial-gradient(70% 70% at 50% 50%, rgba(0,245,255,0.30), rgba(0,153,204,0.12) 50%, transparent 80%);
-  filter:blur(26px); opacity:0; transform:scale(0.96);
-  transition:opacity 360ms var(--ease-out), transform 360ms var(--ease-out);
-}
-.duas-colunas .moldura .quadro{ transition:transform 360ms var(--ease-out), border-color 360ms var(--ease-out), box-shadow 360ms var(--ease-out); }
-.duas-colunas .moldura img{ transition:transform 1000ms var(--ease-out); }
-@media (hover:hover){
-  .duas-colunas .moldura:hover::after{ opacity:1; transform:scale(1.04); }
-  .duas-colunas .moldura:hover .quadro{ transform:scale(1.02); border-color:rgba(0,245,255,0.55); box-shadow:0 0 36px -6px rgba(0,245,255,0.35), 0 28px 56px -28px rgba(0,0,0,0.7); }
-  .duas-colunas .moldura:hover img{ transform:scale(1.06); }
-}
-@media (prefers-reduced-motion: reduce){
-  .duas-colunas .moldura:hover .quadro,.duas-colunas .moldura:hover img,.duas-colunas .moldura:hover::after{ transform:none; }
-}
-
-.js .fade{ opacity:0; transform:translateY(24px); transition:opacity var(--t-revela) var(--ease-out), transform var(--t-revela) var(--ease-out); }
-.js .fade.visto{ opacity:1; transform:none; }
-.js .fade .revela{ opacity:0; transform:translateY(16px); transition:opacity var(--t-revela) var(--ease-out), transform var(--t-revela) var(--ease-out); transition-delay:calc(120ms + var(--i,0) * 80ms); }
-.js .fade.visto .revela{ opacity:1; transform:none; }
-/* depois de revelado, o card volta às suas próprias transições de hover (sem o atraso da cascata) */
-.js .fade.visto .card.revela{ transition:border-color 320ms var(--ease-out), transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out), background-color 320ms var(--ease-out); transition-delay:0s; }
-.js .fade .secao-cabeca::before{ transform:scaleX(0); transform-origin:left; transition:transform 600ms var(--ease-out) 100ms; }
-.js .fade.visto .secao-cabeca::before{ transform:scaleX(1); }
-.js .fade .lista-troca li{ opacity:0; transform:translateY(10px); transition:opacity 500ms var(--ease-out), transform 500ms var(--ease-out); transition-delay:calc(360ms + var(--i,0) * 70ms); }
-.js .fade.visto .lista-troca li{ opacity:1; transform:none; }
-
-/* ---------- moldura de imagem ---------- */
-.moldura{ margin:0; }
-.moldura .quadro{
-  aspect-ratio:16/9; overflow:hidden;
-  border:1px solid var(--linha-signal); border-radius:8px;
-  background:var(--void);
-}
-.moldura img{ width:100%; height:100%; object-fit:cover; }
-.moldura figcaption{ margin-top:8px; }
-
-/* ---------- cards ---------- */
-.cards{ display:grid; gap:24px; }
-@media (min-width:1024px){ .cards{ grid-template-columns:repeat(3,1fr); } }
-.card{
-  display:flex; flex-direction:column; gap:16px;
-  padding:24px; border-radius:8px;
-  border:1px solid var(--linha-signal); background:rgba(232,244,248,0.025);
-  position:relative; isolation:isolate; will-change:transform;
-  transition:border-color 320ms var(--ease-out), transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out), background-color 320ms var(--ease-out);
-}
-/* brilho exterior: camada atrás do card, desfocada, que só aparece no hover */
-.card::after{
-  content:''; position:absolute; inset:-1px; z-index:-1; border-radius:inherit; pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 0%, rgba(0,245,255,0.28), rgba(0,153,204,0.10) 45%, transparent 75%);
-  filter:blur(22px); opacity:0;
-  transition:opacity 320ms var(--ease-out);
-}
-.card .ver{ display:inline-flex; align-items:center; gap:8px; }
-.card .ver .seta{ display:inline-block; transition:transform var(--t-hover) var(--ease-out); }
-@media (hover:hover){
-  .card:hover{
-    border-color:rgba(0,245,255,0.55); transform:translateY(-6px) scale(1.025); background:rgba(232,244,248,0.045);
-    box-shadow:0 0 0 1px rgba(0,245,255,0.18), 0 0 32px -4px rgba(0,245,255,0.35), 0 28px 56px -24px rgba(0,0,0,0.7);
-  }
-  .card:hover::after{ opacity:1; }
-  .card:hover .ver .seta,.card .ver:hover .seta{ transform:translateX(4px); }
-}
-.card p{ max-width:none; }
-.card h3{ text-wrap:pretty; }
-.card h3 a{ color:inherit; }
-.card h3 a:hover{ color:var(--frost); }
-.card .ver{ color:var(--electric); font-family:var(--font-title); font-weight:500; margin-top:auto; }
-.card .ver:hover{ color:var(--frost); }
-
-/* ---------- contato ---------- */
-.contato-grade{ display:grid; gap:48px; align-items:end; }
-@media (min-width:1200px){ .contato-grade{ grid-template-columns:minmax(0,1fr) auto; } }
-.contato-grade h2{ margin-bottom:24px; }
-.email-bloco{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
-.email-grande{
-  font-family:var(--font-title); font-weight:500;
-  font-size:clamp(18px,4.2vw,34px); line-height:1.2; color:var(--electric);
-  white-space:nowrap; overflow-wrap:normal; word-break:keep-all;
-  max-width:100%;
-}
-@media (max-width:359px){ .email-grande{ font-size:15px; letter-spacing:-0.01em; } }
-.email-grande:hover{ color:var(--frost); }
-
-/* ---------- rodapé ---------- */
-.rodape{
-  position:relative; z-index:1; background:var(--void);
-  display:grid; gap:24px; align-items:center;
-  padding:32px var(--pad) 48px;
-}
-@media (min-width:1024px){
-  .rodape{ grid-template-columns:1fr auto 1fr; }
-  .rodape .rodape-dir{ justify-self:end; }
-}
-.rodape-esq{ display:flex; align-items:center; gap:16px; color:var(--ash); font-size:14px; }
-.rodape-esq img{ height:24px; width:auto; }
-.tagline{
-  font-family:var(--font-title); font-weight:500;
-  font-size:clamp(17px,2vw,22px); line-height:1.15; color:var(--frost);
-}
-.rodape-dir .idioma{ border:0; padding:0; font-family:var(--font-body); font-weight:500; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; }
-
-/* ---------- movimento reduzido ---------- */
-/* com "reduzir movimento" ativo no sistema, as entradas viram só opacidade (sem deslocamento) e o parallax desliga;
-   hover, fades e o giro lento das esferas continuam — sem isso a página parecia quebrada para quem usa a preferência */
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  .js .entra,.js .hero-rodape,.js .hero-painel,.js .esfera-cena{ animation-name:entrar-opacidade; }
-  .js .fade,.js .fade .revela,.js .fade .lista-troca li{ transform:none; transition-property:opacity; }
-  .js .fade .secao-cabeca::before{ transform:none; transition:none; }
-  .js .hero-rodape svg{ animation:none; }
-  .botao:hover,.card:hover{ transform:none; }
-}
-@keyframes entrar-opacidade{ from{ opacity:0; } }
-
-/* ---------- voltar ao topo ---------- */
-.topo{
-  position:fixed; right:max(20px, var(--pad)); bottom:72px; z-index:9;
-  display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
-  color:var(--electric); text-decoration:none; cursor:pointer;
-  opacity:0; transform:translateY(12px); pointer-events:none;
-  transition:opacity 320ms cubic-bezier(0.22,1,0.36,1), transform 320ms cubic-bezier(0.22,1,0.36,1), border-color 200ms, color 200ms;
-}
-.topo.ativo{ opacity:1; transform:none; pointer-events:auto; }
-.topo svg{ display:block; width:18px; height:18px; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-@media (hover:hover){
-  .topo:hover{ border-color:var(--electric); color:var(--frost); }
-  .topo:hover svg{ transform:translateY(-2px); }
-}
-.topo:active{ transform:scale(0.96); }
-.topo:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-@media (prefers-reduced-motion: reduce){ .topo{ transform:none; transition:opacity 200ms; } .topo:hover svg{ transform:none; } }
-
-/* ==================== ajustes de celular ==================== */
-/* o seletor de idioma sai do cabecalho e vira botao flutuante; isso libera
-   espaco suficiente para o nome da marca caber junto do logo no celular */
-@media (max-width:639px){
-  .cabecalho{ padding:0 14px 0 16px; gap:12px; }
-  .marca{ gap:12px; padding:8px 0; }
-  .wordmark{ display:inline; font-size:13px; letter-spacing:0.10em; }
-  .nav .idioma{ display:none; }
-  .nav a{ padding:12px 0; }
-}
-@media (max-width:339px){ .wordmark{ display:none; } }
-
-/* botao flutuante de idioma: so no celular, logo acima da seta de voltar ao topo */
-.idioma-flutuante{ display:none; }
-@media (max-width:639px){
-  .idioma-flutuante{
-    position:fixed; right:max(20px, var(--pad)); bottom:132px; z-index:9;
-    display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
-    font-family:var(--font-title); font-weight:500; font-size:13px; letter-spacing:0.06em;
-    color:var(--electric); text-decoration:none;
-    transition:color 200ms, border-color 200ms;
-  }
-  .idioma-flutuante:active{ transform:scale(0.96); }
-  .idioma-flutuante:focus-visible{ outline:2px solid var(--electric); outline-offset:3px; }
-}
-
-/* ---- etiquetas dos mundos no celular ---- */
-@media (max-width:639px){
-  /* mundos "em exploracao" nao mostram etiqueta no celular */
-  .mundo.futuro .rotulo,.mundo.futuro .linha{ display:none; }
-  /* etiqueta centrada no mundo e presa a largura da tela, em vez de sair pela lateral */
-  .mundo .rotulo,.mundo.lado-esq .rotulo{
-    left:50%; right:auto; transform:translateX(-50%);
-    align-items:center; text-align:center;
-    white-space:normal; width:max-content;
-    max-width:calc(100vw - var(--pad) * 2);
-  }
-}
-</style>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/galaxia.js" defer></script>
+<script src="../assets/js/formacao.js" defer></script>
+<script src="../assets/js/constelacao.js" defer></script>
+<script src="../assets/js/omni.js" defer></script>
+<script type="module" src="../assets/js/figuras.js"></script>
 </head>
 <body>
 
 <canvas id="campo-mundos" aria-hidden="true"></canvas>
 
-<div id="regiao-campo">
-<header class="cabecalho vidro">
-  <a class="marca" href="./" aria-label="Terabyte Worlds — home">
-    <img src="../logo.svg" alt="" width="28" height="28">
+<header class="cabecalho">
+  <a class="marca" href="./" aria-label="Terabyte Worlds, home">
+    <img src="../logo.svg" alt="" width="26" height="26">
     <span class="wordmark"><b>TERABYTE</b> <span>WORLDS</span></span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#contato">Contact</a>
-    <span class="idioma"><a href="../" lang="pt-BR" hreflang="pt-BR">PT</a><span>/</span><span class="ativo" aria-current="page">EN</span></span>
+    <a class="so-largo" href="#possibilidades">Possibilities</a>
+    <a class="so-largo" href="#processo">Process</a>
+    <a class="so-largo" href="#mundos">Worlds</a>
+    <a class="botao botao-primario" href="#contato">Start a project</a>
+    <details class="idioma">
+      <summary aria-label="Language: English"><svg class="globo" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><ellipse cx="8" cy="8" rx="2.6" ry="6.2"/><path d="M1.8 8h12.4"/></svg><span>EN</span><svg class="seta" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></summary>
+      <ul>
+        <li><a href="../" lang="pt-BR" hreflang="pt-BR"><span>Português</span><span class="sigla">PT</span></a></li>
+        <li><a href="../en/" lang="en" hreflang="en" aria-current="page"><span>English</span><span class="sigla">EN</span></a></li>
+        <li><a href="../it/" lang="it" hreflang="it"><span>Italiano</span><span class="sigla">IT</span></a></li>
+      </ul>
+    </details>
   </nav>
 </header>
 
-<section class="hero" aria-labelledby="titulo">
-  <div class="esfera-cena" aria-hidden="true">
-    <div class="esfera-ancora">
-      <div class="esfera-brilho"></div>
-      <canvas class="esfera-canvas" id="esfera"></canvas>
+<main>
+<section class="hero" data-galaxia aria-labelledby="titulo">
+  <div class="conteudo">
+    <div class="hero-texto">
+      <p class="cota entra">A UEFN creation studio</p>
+      <h1 id="titulo" class="entra entra-2">Ideas become worlds inside Fortnite.</h1>
+      <p class="lead entra entra-3">Terabyte Worlds designs, builds and runs worlds in UEFN: the space, the art, the Verse systems and the life of the world after launch.</p>
+      <div class="acoes entra entra-4">
+        <a class="botao botao-primario" href="mailto:contact@terabyteworlds.com?subject=A%20world%20in%20Fortnite&amp;body=Hi%2C%20Terabyte!%20I%20have%20an%20idea%20for%20a%20world%20in%20Fortnite%20and%20I%20would%20like%20to%20talk.%0A%0AThe%20idea%3A%20">Start a project</a>
+        <a class="botao botao-secundario" href="#possibilidades">See what you can build</a>
+      </div>
     </div>
+    <figure class="hero-figura entra entra-3">
+      <div class="formacao" data-formacao role="img" aria-label="Thousands of points that organize themselves into different worlds: a planet, an island, an arena and a station."></div>
+      <figcaption><span class="forma-nome" data-forma-nome>A new idea…</span></figcaption>
+    </figure>
   </div>
-  <div class="hero-painel vidro">
-    <p class="etiqueta entra">Persistent worlds inside Fortnite</p>
-    <h1 id="titulo" class="entra entra-2">Fortnite is full of activities and empty of places.</h1>
-    <p class="lead entra entra-3">We build and operate worlds where player progression never resets and where a community has a fixed address instead of scattering between matches.</p>
-    <div class="acoes entra entra-3">
-      <a class="botao botao-primario" href="mailto:contact@terabyteworlds.com">Become a resident partner</a>
-      <a class="botao botao-secundario" href="#mundos">Explore the worlds <span class="seta seta-baixo" aria-hidden="true">↓</span></a>
-    </div>
-  </div>
-  <a class="hero-rodape entra entra-4" href="#mundos" aria-label="Go to the Worlds section">
-    <span>01 / Worlds</span>
-    <svg viewBox="0 0 40 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3 L20 21 L38 3"/></svg>
-  </a>
 </section>
 
-<section class="galaxia" id="mundos" aria-label="Worlds">
-  <div class="galaxia-cabeca fade">
-    <div class="bloco">
-      <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">01 / Worlds</span></div>
-      <h2>Explore our worlds.</h2>
-      <p class="lead">More are already in production.</p>
+<section class="secao" id="plataforma" aria-labelledby="t-plataforma">
+  <div class="conteudo revela">
+    <div class="plataforma-topo">
+      <div>
+        <p class="indice"><span class="num">01</span>The platform</p>
+        <h2 id="t-plataforma">Fortnite is no longer just a game.</h2>
+      </div>
+      <p class="lead">UEFN opened the door for us to create entire worlds, built with Unreal Engine tools, in a showcase seen by millions of active players.</p>
+    </div>
+    <div class="numeros">
+      <div class="numero"><b data-contar="75" data-sufixo="M+">75M+</b><span>players a month inside Fortnite</span><small>Epic Games, Jun 2026</small></div>
+      <div class="numero"><b data-contar="18" data-sufixo="M">18M</b><span>players at the same time at a live event's record peak</span><small>Fortnite.gg, Dec 5, 2026</small></div>
+      <div class="numero"><b data-contar="47" data-sufixo="%">47%</b><span>of hours played already happen in creator islands</span><small>Epic Games, May 2026</small></div>
+      <div class="numero"><b data-contar="1" data-prefixo="$" data-sufixo="B+">$1B+</b><span>paid to island creators since 2023</span><small>Epic Games, Jun 2026</small></div>
+    </div>
+    <div class="razoes">
+      <div><span class="num">01</span><h3>The audience is already there</h3><p>Nobody has to download anything new. The world opens with a code, inside a game people already have on PC, console and mobile.</p></div>
+      <div><span class="num">02</span><h3>You don't start from zero</h3><p>Servers, characters, physics and matchmaking come ready. The budget goes into the experience, not the infrastructure.</p></div>
+      <div><span class="num">03</span><h3>A universe of possibilities</h3><p>UEFN is a new platform for creating these worlds, built on Unreal Engine. Knowing how far it goes, and how to work around its limits, is our job. That is how a limit becomes a possibility.</p></div>
     </div>
   </div>
-  <div class="campo" id="campo">
-    <a class="mundo" data-mundo="shopping" href="the-shopping-district/" aria-label="The Shopping District, world in production. Open the project page.">
+</section>
+
+<section class="secao alt" id="possibilidades" aria-labelledby="t-possibilidades">
+  <div class="conteudo revela">
+    <div class="secao-cabeca lado">
+      <div>
+        <p class="indice"><span class="num">02</span>Possibilities</p>
+        <h2 id="t-possibilidades">What you can build, and what for.</h2>
+      </div>
+      <p class="lead">Move the pointer over the points to discover the opportunities.</p>
+    </div>
+    <div class="mapa" data-mapa data-rotulo-liga="Works with">
+      <div>
+        <div class="mapa-palco" data-mapa-palco></div>
+        <p class="mapa-legenda"><span class="f">Formats</span><span class="o">Opportunities</span></p>
+      </div>
+      <div class="mapa-cartao" data-mapa-cartao aria-live="polite"></div>
+      <ul class="mapa-lista">
+        <li><button type="button" data-no="f1" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o1 o2 o5"><b>Competitive games</b><span>Arenas, rounds and rankings. Short matches that ask for a rematch.</span></button></li>
+        <li><button type="button" data-no="f2" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o2 o3 o1"><b>Tycoons and economies</b><span>Produce, sell and grow from one session to the next.</span></button></li>
+        <li><button type="button" data-no="f3" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o1 o4 o5"><b>Social hubs</b><span>A fixed meeting place, with portals to minigames and events.</span></button></li>
+        <li><button type="button" data-no="f4" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o4 o6 o5"><b>Brand experiences</b><span>A brand as a place inside the game, not an ad.</span></button></li>
+        <li><button type="button" data-no="f5" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o3 o1 o2"><b>Building and simulation</b><span>Bases, houses and cities that players build and show off.</span></button></li>
+        <li><button type="button" data-no="f6" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o4 o5"><b>Exploration and story</b><span>Paths, secrets and stories told by the space itself.</span></button></li>
+        <li><button type="button" data-no="f7" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o5 o4 o1"><b>Shows and live events</b><span>Premieres, shows and broadcasts with everyone in the same place.</span></button></li>
+        <li><button type="button" data-no="f8" data-tipo="formato" data-rotulo-tipo="Format" data-liga="o6 o4"><b>Training and education</b><span>Simulations where you learn by playing.</span></button></li>
+        <li><button type="button" data-no="o1" data-tipo="oportunidade" data-rotulo-tipo="Opportunity"><b>Community</b><span>A fixed address makes people come back and bring friends.</span></button></li>
+        <li><button type="button" data-no="o2" data-tipo="oportunidade" data-rotulo-tipo="Opportunity"><b>Engagement revenue</b><span>Fortnite shares revenue with islands based on the time players spend in them.</span></button></li>
+        <li><button type="button" data-no="o3" data-tipo="oportunidade" data-rotulo-tipo="Opportunity"><b>In-island sales</b><span>Items sold inside the world itself, made by creators for players.</span></button></li>
+        <li><button type="button" data-no="o4" data-tipo="oportunidade" data-rotulo-tipo="Opportunity"><b>Brand presence</b><span>A brand that exists where the audience already spends its time.</span></button></li>
+        <li><button type="button" data-no="o5" data-tipo="oportunidade" data-rotulo-tipo="Opportunity"><b>Launches and events</b><span>Premieres and campaigns with a set time and an audience present.</span></button></li>
+        <li><button type="button" data-no="o6" data-tipo="oportunidade" data-rotulo-tipo="Opportunity"><b>Data and learning</b><span>Every match shows where players stay, where they quit and what brings them back. The next updates are built on those numbers.</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="processo" aria-labelledby="t-processo" data-camadas>
+  <div class="camadas-trilho">
+    <div class="camadas-fixo">
+      <div class="conteudo">
+        <div class="anatomia">
+          <figure>
+            <div class="iso" data-figura="camadas"></div>
+            <figcaption>Section of a world</figcaption>
+          </figure>
+          <div>
+            <p class="indice"><span class="num">03</span>How we build</p>
+            <h2 id="t-processo">From idea to published world, layer by layer.</h2>
+            <ul class="camadas-lista">
+              <li><button type="button" data-camada aria-pressed="true"><span class="num">01</span>Plan</button></li>
+              <li><button type="button" data-camada aria-pressed="false"><span class="num">02</span>Art</button></li>
+              <li><button type="button" data-camada aria-pressed="false"><span class="num">03</span>Systems</button></li>
+              <li><button type="button" data-camada aria-pressed="false"><span class="num">04</span>Progress</button></li>
+              <li><button type="button" data-camada aria-pressed="false"><span class="num">05</span>Economy and social</button></li>
+              <li><button type="button" data-camada aria-pressed="false"><span class="num">06</span>Launch and operation</button></li>
+            </ul>
+            <div aria-live="polite">
+              <div class="camada-txt" data-camada-txt><p>Space isn't scenery, it's mechanics. We draw the island the way you draw a square: where people meet, where they stop, how they come back.</p><p>Blockout and flow study before any art.</p></div>
+              <div class="camada-txt" data-camada-txt hidden><p>An identity made for the world: modular structures, props, materials and light.</p><p>Modelled in-house and brought into UEFN.</p></div>
+              <div class="camada-txt" data-camada-txt hidden><p>The rules of the game: rounds, shops, quests, parallel arenas. Whatever the built-in devices can't do, we write in Verse.</p><p>Systems written from scratch.</p></div>
+              <div class="camada-txt" data-camada-txt hidden><p>What players earn is still there next session. That is the reason to come back.</p><p>Per-player persistence.</p></div>
+              <div class="camada-txt" data-camada-txt hidden><p>Currencies, shops, trades and visits between players. This is what turns a match into a place with a community.</p><p>Player-to-player economies.</p></div>
+              <div class="camada-txt" data-camada-txt hidden><p>Playtests with real players, publishing and then a world that stays alive: events, updates and reading the metrics.</p><p>The world is run, not just delivered.</p></div>
+            </div>
+            <p class="dica">Scroll to move through the layers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galaxia" id="mundos" data-galaxia aria-labelledby="t-mundos">
+  <div class="conteudo">
+    <p class="indice"><span class="num">04</span>Our worlds</p>
+    <h2 id="t-mundos">Worlds we are already building.</h2>
+    <p class="lead" style="margin-top:16px">Discover our worlds and future projects.</p>
+    <p class="dica-mundos">Hover over a world to open its card.</p>
+  </div>
+  <div class="campo" id="campo" data-futuro="In exploration">
+    <a class="mundo" data-mundo="spacebase" href="build-a-spacebase/" aria-label="Build a Spacebase, Under construction. Open the project.">
       <span class="linha" aria-hidden="true"></span>
-      <span class="rotulo etiqueta" aria-hidden="true"><span class="nome">The Shopping District</span><span class="estado">In production · Social tycoon</span><span class="entrar">Enter →</span></span>
+      <span class="rotulo" aria-hidden="true">
+        <span class="rotulo-visual"><span class="iso" data-figura="estacao"></span></span>
+        <span class="rotulo-corpo"><span class="estado-mundo obra">Under construction</span><span class="nome">Build a Spacebase</span><span class="texto">A space tycoon. More details when it is ready to be shown.</span><span class="dado">Space tycoon</span><span class="entrar">Open the project</span></span>
+      </span>
     </a>
-    <a class="mundo" data-mundo="gungame" href="multiverse-gun-game/" aria-label="Multiverse Gun Game, public map. Open the project page.">
+    <a class="mundo" data-mundo="spacegarden" href="space-garden/" aria-label="Space Garden, In development. Open the project.">
       <span class="linha" aria-hidden="true"></span>
-      <span class="rotulo etiqueta" aria-hidden="true"><span class="nome">Multiverse Gun Game</span><span class="estado">Public · 0148-7776-4579</span><span class="entrar">Enter →</span></span>
+      <span class="rotulo" aria-hidden="true">
+        <span class="rotulo-visual"><img src="../img/spacegarden-blockout-visao.jpg" alt="" loading="lazy"></span>
+        <span class="rotulo-corpo"><span class="estado-mundo obra">In development</span><span class="nome">Space Garden</span><span class="texto">A farm of alien plants on a distant planet. Grow it, harvest it, ship it to the galaxy.</span><span class="dado">Farming tycoon, 4 farms around a hub</span><span class="entrar">Open the project</span></span>
+      </span>
     </a>
-    <span class="mundo futuro" data-mundo="futuro-1" aria-hidden="true">
-      <span class="linha"></span>
-      <span class="rotulo etiqueta"><span class="nome">In exploration</span></span>
-    </span>
-    <span class="mundo futuro" data-mundo="futuro-2" aria-hidden="true">
-      <span class="linha"></span>
-      <span class="rotulo etiqueta"><span class="nome">In exploration</span></span>
-    </span>
+    <a class="mundo" data-mundo="gungame" href="multiverse-gun-game/" aria-label="Multiverse Gun Game, Public map. Open the project.">
+      <span class="linha" aria-hidden="true"></span>
+      <span class="rotulo" aria-hidden="true">
+        <span class="rotulo-visual"><img src="../img/gungame-abertura.webp" alt="" loading="lazy"></span>
+        <span class="rotulo-corpo"><span class="estado-mundo publico">Public map</span><span class="nome">Multiverse Gun Game</span><span class="texto">Five arenas in parallel, swapping arena and weapon every round. Top 15 of 350 islands at the UEFN Student Bootcamp 2026.</span><span class="dado">Code 0148-7776-4579</span><span class="entrar">Open the project</span></span>
+      </span>
+    </a>
+    <a class="mundo" data-mundo="omni" href="codename-omni/" aria-label="Codename Omni, Concept project. Discover the idea.">
+      <span class="linha" aria-hidden="true"></span>
+      <span class="rotulo" aria-hidden="true">
+        <span class="rotulo-visual"><span class="omni" data-omni="leve"></span></span>
+        <span class="rotulo-corpo"><span class="estado-mundo conceito">Concept project</span><span class="nome">Codename Omni</span><span class="texto">The birth of the metaverse. The biggest project at Terabyte Worlds.</span><span class="dado">No date yet. Only a direction</span><span class="entrar">Discover the idea</span></span>
+      </span>
+    </a>
   </div>
-  <div class="galaxia-pe etiqueta"></div>
 </section>
-</div>
 
-<section class="secao" id="construimos" aria-labelledby="t-construimos">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">02 / What we build</span></div>
-    <h2 id="t-construimos">Mechanics present in the worlds.</h2>
-
-    <div class="cards">
-      <article class="card">
-        <figure class="moldura">
-          <div class="quadro"><img src="../img/praca-negocios.webp" alt="The Shopping District plaza with several business types at different construction levels" width="1600" height="900" loading="lazy"></div>
-          <figcaption class="etiqueta">FIG. 01 — BUSINESS TYPES IN THE SAME SESSION</figcaption>
-        </figure>
-        <h3>What exists in the session depends on who joined.</h3>
-        <p>When you choose a business type, you decide which advantage comes into existence on the map — and only you can sell it. Four coffee shops in the same session stack bonuses up to a ceiling none of them would reach alone. If nobody opens a coffee shop, that advantage doesn't exist that day. The session's content is decided by every player present.</p>
+<section class="secao" id="juntos" aria-labelledby="t-juntos">
+  <div class="conteudo revela">
+    <div class="secao-cabeca lado">
+      <div>
+        <p class="indice"><span class="num">05</span>Working together</p>
+        <h2 id="t-juntos">What we can do together.</h2>
+      </div>
+      <p class="lead">Three ways to start. All of them begin with a first contact.</p>
+    </div>
+    <div class="modelos">
+      <article class="modelo">
+        <span class="num">01</span>
+        <h3>A presence inside our worlds</h3>
+        <p>A permanent space for a brand or community in a world that already has players and a reason to return.</p>
+        <ul><li>A fixed address, not a dated event</li><li>Built into the world's mechanics</li><li>One presence per world</li></ul>
       </article>
-
-      <article class="card">
-        <figure class="moldura">
-          <div class="quadro"><img src="../img/compra-loja.webp" alt="A player buying an advantage at another player's shop" width="1600" height="900" loading="lazy"></div>
-          <figcaption class="etiqueta">FIG. 02 — PLAYER-TO-PLAYER PURCHASE</figcaption>
-        </figure>
-        <h3>Advantages are sold by the other players online, not by NPCs.</h3>
-        <p>Whoever buys an advantage pays another player, and a market fee burns part of the currency: of every five paid, three land in the seller's balance and two leave circulation. Your progress isn't worth what the game says it's worth — it's worth what another player pays for it.</p>
+      <article class="modelo">
+        <span class="num">02</span>
+        <h3>Co-production with creators and studios</h3>
+        <p>We take on the missing part of your project: spatial design, art kits or Verse systems.</p>
+        <ul><li>Blockout and flow</li><li>Modular assets made for UEFN</li><li>Verse devices and systems</li></ul>
       </article>
-
-      <article class="card">
-        <figure class="moldura">
-          <div class="quadro"><img src="../img/gungame-arena.webp" alt="The Multiverse Gun Game arena during a bazooka round" width="1600" height="900" loading="lazy"></div>
-          <figcaption class="etiqueta">FIG. 03 — MULTIVERSE GUN GAME · ARENA</figcaption>
-        </figure>
-        <p class="etiqueta">Selected among the best of the UEFN Bootcamp 2026</p>
-        <h3><a href="multiverse-gun-game/">The systems are written from scratch.</a></h3>
-        <p>We don't accept the platform's default limits: we write our mechanics from scratch. Multiverse Gun Game runs five arenas in parallel, swapping maps and weapons every round. Selected among the top 15 of 350 islands at the UEFN Bootcamp 2026.</p>
-        <a class="ver" href="multiverse-gun-game/">See the project <span class="seta" aria-hidden="true">→</span></a>
+      <article class="modelo">
+        <span class="num">03</span>
+        <h3>Digital experience consulting</h3>
+        <p>For brands and companies that want to understand where the opportunities in the digital world are before investing.</p>
+        <ul><li>Opportunity assessment</li><li>Choosing platform and format</li><li>Activation plan and metrics</li></ul>
       </article>
     </div>
   </div>
 </section>
 
-<section class="secao secao-alt" id="lugar" aria-labelledby="t-lugar">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">03 / Our process</span></div>
-    <h2 id="t-lugar">Space isn't scenery. It's mechanics.</h2>
-
-    <div class="duas-colunas">
-      <figure class="moldura">
-        <div class="quadro"><img src="../img/desenho-tecnico.webp" alt="Design study of The Shopping District plaza, with the wireframe blockout over the final render" width="1600" height="900" loading="lazy"></div>
-        <figcaption class="etiqueta">FIG. 04 — PLAZA STUDY · LINE OF SIGHT BETWEEN LOTS</figcaption>
-      </figure>
-      <div class="leitura leitura-abaixo">
-        <p>In architecture, the question running through every project is what makes someone want to come back to a place. In a plaza, an arcade, a shopping street, the answer was never the decoration — it was what happens there between people.</p>
-        <p>If the plaza hides the shops from one another, nobody discovers what the neighbor sells and the economy never forms. Line of sight between lots, walking distance to a shop, being able to read a business's level from the middle of the plaza: none of that is decoration. It's what decides whether the mechanic works.</p>
-        <p>On a Fortnite island this is no different. The layout of the spaces and the gameplay on offer must all be connected. Knowing how to join those two points is our job.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="secao secao-residencia" id="residencia" aria-labelledby="t-residencia">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">04 / Residency</span></div>
-    <h2 id="t-residencia">One per world. It doesn't rotate.</h2>
-
-    <div class="residencia-blocos">
-      <div class="bloco-troca">
-        <h3>What the partner receives</h3>
-        <ul class="lista-troca">
-          <li>Permanent presence inside the world, with its own identity and a fixed address — not a dated event.</li>
-          <li>A place for the community to meet between one session and the next, instead of scattering.</li>
-          <li>A share of the revenue generated inside the world.</li>
-        </ul>
-      </div>
-      <div class="bloco-troca">
-        <h3>What the partner delivers</h3>
-        <ul class="lista-troca">
-          <li>Community presence during launch week.</li>
-          <li>Residency exclusivity: for the duration of the contract, no residency in a competing world.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="residencia-pe">
-      <a class="botao botao-primario" href="mailto:contact@terabyteworlds.com">Talk about residency <span class="seta" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="secao secao-contato" id="contato" aria-labelledby="t-contato">
-  <div class="midia fade">
-    <div class="secao-cabeca etiqueta"><span class="etiqueta-secao">05 / Contact</span></div>
-    <div class="contato-grade">
-      <div class="leitura">
-        <h2 id="t-contato">One residency per world. One partnership at a time.</h2>
-        <p>Terabyte builds and operates worlds for players inside Fortnite. The first world's residency is open, and UEFN creators who want to see the map from the inside are welcome.</p>
+<section class="secao fundo" id="contato" aria-labelledby="t-contato">
+  <div class="conteudo revela">
+    <p class="indice"><span class="num">06</span>Contact</p>
+    <div class="contato">
+      <div>
+        <h2 id="t-contato">Bring your idea. We build the world.</h2>
+        <p class="lead">Tell us what you want people to experience inside Fortnite. We reply with questions, references and a first sketch of the path.</p>
       </div>
       <div class="email-bloco">
         <a class="email-grande" href="mailto:contact@terabyteworlds.com">contact@terabyteworlds.com</a>
-        <a class="botao botao-primario" href="mailto:contact@terabyteworlds.com">Talk to Terabyte</a>
+        <a class="botao botao-primario" href="mailto:contact@terabyteworlds.com?subject=A%20world%20in%20Fortnite&amp;body=Hi%2C%20Terabyte!%20I%20have%20an%20idea%20for%20a%20world%20in%20Fortnite%20and%20I%20would%20like%20to%20talk.%0A%0AThe%20idea%3A%20">Start a project</a>
+        <div class="redes">
+          <p class="meta">Enter our world</p>
+          <ul>
+            <li><a href="https://www.instagram.com/terabyte_worlds" target="_blank" rel="noopener" data-rede="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://x.com/terabyte_worlds" target="_blank" rel="noopener" data-rede="x" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4h4.4l10.6 16h-4.4z"/><path d="M19.2 4l-6.1 6.9M10.9 13.1 4.8 20"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@terabyte.worlds" target="_blank" rel="noopener" data-rede="tiktok" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5v11a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3.5c.5 2.7 2.3 4.4 5 4.6"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@Terabyte-worlds" target="_blank" rel="noopener" data-rede="youtube" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5.8" width="18.4" height="12.4" rx="4"/><path d="M10.4 9.4v5.2l4.4-2.6z" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/terabyteworlds" target="_blank" rel="noopener" data-rede="linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8.2 10.6v5.6M11.8 16.2v-5.6M11.8 13.3c0-1.7 1-2.8 2.4-2.8s2.1 1 2.1 2.8v2.9"/><circle cx="8.2" cy="7.7" r="0.95" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://discord.gg/W5Gdaqq77R" target="_blank" rel="noopener" data-rede="discord" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.2c2.7-1 5.3-1 8 0 1.6 2.3 2.4 4.9 2.3 7.9-1.2.9-2.5 1.6-3.9 2l-.9-1.6M8 7.2c-1.6 2.3-2.4 4.9-2.3 7.9 1.2.9 2.5 1.6 3.9 2l.9-1.6M8.6 15.1c2.3.9 4.5.9 6.8 0"/><circle cx="9.7" cy="12.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.3" cy="12.3" r="1.05" fill="currentColor" stroke="none"/></svg></a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </section>
+</main>
 
-<a class="idioma-flutuante vidro" href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Mudar para português">PT</a>
-<a class="topo vidro" href="#" id="voltar-topo" aria-label="Back to top"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3.5M4 8.5 9 3.5l5 5"/></svg></a>
+<a class="topo" href="#" id="voltar-topo" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></a>
 
 <footer class="rodape">
-  <div class="rodape-esq">
-    <img src="../logo.svg" alt="" width="24" height="24" loading="lazy">
-    <span>Terabyte Worlds · 2026</span>
-  </div>
-  <p class="tagline">Discover your next world.</p>
-  <div class="rodape-dir">
-    <span class="idioma"><a href="../" lang="pt-BR" hreflang="pt-BR">PT</a><span>/</span><span class="ativo">EN</span></span>
+  <div class="conteudo">
+    <div class="esq"><img src="../logo.svg" alt="" width="22" height="22" loading="lazy"><span>© 2026 Terabyte Worlds</span></div>
+    <p class="tagline">Discover your next world.</p>
+    <div class="dir"><a href="#mundos">Worlds</a><a href="#contato">Contact</a><a href="../" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a></div>
   </div>
 </footer>
-
-<script>
-(() => {
-'use strict';
-
-/* ============================================================
-   COMPOSIÇÃO — fonte única de coordenadas.
-   fx, fy: frações do #campo (fy negativo = corpo acima do campo,
-   visível atrás da hero). r: fração da base de escala. Os itens com
-   `chave` têm um elemento HTML [data-mundo] posicionado a partir
-   destes mesmos valores. `futuro` = mundo apagado que acende no hover.
-   ============================================================ */
-const COMP_DESKTOP = [
-  { chave:'shopping', fx:0.64, fy:0.50, r:0.190, d:1.00, per:66, tipo:'principal', n:2200, anelEsc:1.36, anelN:600, lado:'esq', pos:'cima', halo:true },
-  { chave:'gungame',  fx:0.26, fy:0.62, r:0.115, d:0.86, per:82, tipo:'nucleo',    n:1100, lado:'dir', pos:'cima', halo:true },
-  { chave:'futuro-1', fx:0.86, fy:0.12, r:0.050, d:0.40, per:58, tipo:'fragmento', n:380,  lado:'esq', pos:'baixo', futuro:true },
-  { chave:'futuro-2', fx:0.10, fy:0.20, r:0.045, d:0.36, per:52, tipo:'cinturao',  n:280,  lado:'dir', pos:'baixo', futuro:true },
-  { chave:'futuro-3', fx:0.48, fy:0.08, r:0.030, d:0.30, per:75, tipo:'latitudes', n:320, lado:'dir', pos:'baixo', futuro:true },
-  { chave:'futuro-4', fx:0.94, fy:0.84, r:0.035, d:0.22, per:88, tipo:'esfera',    n:240, lado:'esq', pos:'cima',  futuro:true },
-  { chave:'futuro-5', fx:0.44, fy:0.96, r:0.042, d:0.34, per:70, tipo:'espiral',   n:420, lado:'dir', pos:'cima',  futuro:true },
-  { fx:0.56, fy:-0.62, r:0.045, d:0.34, per:78, tipo:'latitudes', n:380 },
-  { fx:0.62, fy:-0.96, r:0.030, d:0.26, per:61, tipo:'esfera',    n:220 },
-  { fx:0.97, fy:-0.20, r:0.035, d:0.30, per:50, tipo:'cinturao',  n:240 },
-  /* mundos pontilhados espalhados pela hero — ponte visual com a seção Mundos */
-  { fx:0.08, fy:-1.05, r:0.032, d:0.28, per:64, tipo:'esfera',    n:220 },
-  { fx:0.20, fy:-0.42, r:0.040, d:0.30, per:72, tipo:'oblata',    n:300 },
-  { fx:0.36, fy:-1.14, r:0.028, d:0.24, per:56, tipo:'latitudes', n:260 },
-  { fx:0.90, fy:-0.52, r:0.038, d:0.30, per:68, tipo:'fragmento', n:300 },
-  { fx:0.74, fy:-0.28, r:0.026, d:0.22, per:80, tipo:'esfera',    n:180 }
-];
-
-const COMP_MOBILE = [
-  { chave:'shopping', fx:0.56, fy:0.70, r:0.300, d:1.00, per:66, tipo:'principal', n:2200, anelEsc:1.36, anelN:600, lado:'esq', pos:'cima', halo:true },
-  { chave:'gungame',  fx:0.34, fy:0.30, r:0.150, d:0.72, per:82, tipo:'nucleo',    n:900,  lado:'dir', pos:'baixo' },
-  { chave:'futuro-1', fx:0.86, fy:0.92, r:0.050, d:0.40, per:58, tipo:'fragmento', n:380,  lado:'esq', pos:'cima', futuro:true },
-  { chave:'futuro-2', fx:0.86, fy:0.14, r:0.050, d:0.36, per:52, tipo:'cinturao',  n:280,  lado:'esq', pos:'baixo', futuro:true },
-  { chave:'futuro-3', fx:0.10, fy:0.50, r:0.030, d:0.24, per:88, tipo:'esfera', n:200, lado:'dir', pos:'baixo', futuro:true },
-  { fx:0.80, fy:-0.55, r:0.070, d:0.36, per:78, tipo:'latitudes', n:420 },
-  { fx:0.28, fy:-0.22, r:0.040, d:0.24, per:61, tipo:'esfera',    n:200 },
-  { fx:0.15, fy:-0.85, r:0.035, d:0.26, per:64, tipo:'oblata',    n:220 },
-  { fx:0.62, fy:-1.00, r:0.030, d:0.22, per:70, tipo:'esfera',    n:180 }
-];
-
-/* ligações de sinal entre mundos (pacotes de luz percorrem as linhas) */
-const LIGACOES = [['shopping','gungame'],['shopping','futuro-1'],['gungame','futuro-2']];
-
-const FROST = [232,244,248];
-const CYAN  = [0,245,255];
-const STEEL = [74,85,104];
-const ELECTRIC = '#00F5FF';
-const FOCAL = 4.0;
-const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-const SEMENTE = 20260830;
-const DENSIDADE_STARFIELD = 2600;
-
-const canvas = document.getElementById('campo-mundos');
-const campo  = document.getElementById('campo');
-const regiao = document.getElementById('regiao-campo');
-const movReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const reduzido = false;   // os loops rodam sempre (giro lento é ambiente); movReduzido só desliga o parallax
-if(!canvas || !campo || !canvas.getContext) return;
-const ctx = canvas.getContext('2d');
-
-/* ---------- PRNG semeado: mesmo desenho a cada carregamento ---------- */
-function prng(seed){
-  return function(){
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-let rand = prng(SEMENTE);
-
-/* ---------- geometrias ---------- */
-function esferaFib(n, raio = 1, achatarY = 1){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const y = 1 - (i / (n - 1)) * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const th = GOLDEN * i;
-    p[i] = { x: Math.cos(th) * r * raio, y: y * raio * achatarY, z: Math.sin(th) * r * raio };
-  }
-  return p;
-}
-function esferaLatitudes(n, bandas = 11){
-  const p = [];
-  for(let b = 0; b < bandas; b++){
-    const lat = -Math.PI / 2 + Math.PI * (b + 0.5) / bandas;
-    const y = Math.sin(lat), r = Math.cos(lat);
-    const qtd = Math.max(6, Math.round((n / bandas) * r * 1.5));
-    const off = rand() * Math.PI * 2;
-    for(let i = 0; i < qtd; i++){
-      const th = off + (i / qtd) * Math.PI * 2;
-      p.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r });
-    }
-  }
-  return p;
-}
-function esferaNucleo(n){
-  return esferaFib(Math.round(n * 0.62), 1).concat(esferaFib(Math.round(n * 0.38), 0.42));
-}
-function esferaFragmentada(n){
-  const p = [];
-  const base = esferaFib(n, 1);
-  const gap0 = rand() * Math.PI * 2, gap = 0.9;
-  for(const q of base){
-    const th = Math.atan2(q.z, q.x);
-    const d = Math.abs(((th - gap0 + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
-    if(d > Math.PI - gap) continue;
-    const k = 0.88 + rand() * 0.26;
-    p.push({ x: q.x * k, y: q.y * k, z: q.z * k });
-  }
-  return p;
-}
-function espiral(n, voltas = 7){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const f = i / (n - 1);
-    const y = 1 - f * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const th = f * Math.PI * 2 * voltas;
-    p[i] = { x: Math.cos(th) * r, y, z: Math.sin(th) * r };
-  }
-  return p;
-}
-function cinturao(n, r0 = 1, esp = 0.06){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const th = rand() * Math.PI * 2;
-    const r = r0 * (0.9 + rand() * 0.22);
-    p[i] = { x: Math.cos(th) * r, y: (rand() - 0.5) * esp * 2, z: Math.sin(th) * r };
-  }
-  return p;
-}
-function anel(n){
-  const p = new Array(n);
-  for(let i = 0; i < n; i++){
-    const th = rand() * Math.PI * 2;
-    const r = rand() < 0.55 ? 0.84 + rand() * 0.13 : 1.03 + rand() * 0.15;
-    p[i] = { x: Math.cos(th) * r, y: (rand() - 0.5) * 0.05, z: Math.sin(th) * r };
-  }
-  return p;
-}
-
-function montarPartes(c, n, anelN){
-  const P = [];
-  const add = (base, o = {}) => P.push(Object.assign({
-    base, escala:1, tiltX:-0.42, tiltZ:0.30, velMul:1, alphaMul:1, dotMul:1, acentos:null
-  }, o));
-  switch(c.tipo){
-    case 'principal':
-      add(esferaFib(n), { acentos: new Set([0.11,0.34,0.58,0.87].map(f => Math.floor(n * f))) });
-      add(anel(anelN), { escala:c.anelEsc, tiltX:0.62, tiltZ:-0.18, velMul:0.55, alphaMul:0.68, dotMul:0.78 });
-      break;
-    case 'latitudes': add(esferaLatitudes(n), { tiltX:-0.28, tiltZ:0.44 }); break;
-    case 'oblata':    add(esferaFib(n, 1, 0.62), { tiltX:-0.55, dotMul:0.9 }); break;
-    case 'nucleo': {
-      const ext = Math.round(n * 0.62);
-      const ac = new Set([0.06,0.19,0.31,0.44,0.57,0.70,0.83,0.95].map(f => Math.floor(ext * f)));
-      add(esferaNucleo(n), { tiltX:-0.36, acentos: ac });
-      break;
-    }
-    case 'espiral':   add(espiral(n), { tiltX:-0.2, tiltZ:0.5, dotMul:1.25 }); break;
-    case 'fragmento': add(esferaFragmentada(n), { tiltX:-0.5, tiltZ:0.6 }); break;
-    case 'cinturao':
-      add(cinturao(n), { escala:1.25, tiltX:0.5, tiltZ:0.2, dotMul:0.9 });
-      add(esferaFib(Math.round(n * 0.35), 0.45), { alphaMul:0.9 });
-      break;
-    default: add(esferaFib(n));
-  }
-  return P;
-}
-
-/* ---------- cena ---------- */
-let W = 0, H = 0, dpr = 1, flut = 6;
-let mundos = [], estrelas = [], NEBULOSAS = [];
-
-/* três planos de estrelas; `par` = quanto cada plano acompanha o mouse (parallax) */
-const CAMADAS = [
-  { frac:0.50, r:[0.30,0.60], a:[0.10,0.26], drift:0.25, steel:0.75, par:0.010 },
-  { frac:0.32, r:[0.50,0.90], a:[0.20,0.45], drift:0.9,  steel:0.35, par:0.026 },
-  { frac:0.18, r:[0.70,1.25], a:[0.35,0.75], drift:2.2,  steel:0.10, par:0.050 }
-];
-
-function construir(){
-  W = window.innerWidth; H = window.innerHeight;
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width  = Math.round(W * dpr);
-  canvas.height = Math.round(H * dpr);
-
-  const q = W < 700 ? 0.4 : (W <= 1100 ? 0.7 : 1);
-  const comp = W >= 1024 ? COMP_DESKTOP : COMP_MOBILE;
-  const base = Math.min(W, H, W >= 1024 ? 1000 : 520);
-  flut = W < 1024 ? 4 : 6;
-  rand = prng(SEMENTE);
-
-  mundos = comp.slice().sort((a, b) => a.d - b.d).map(c => {
-    const n = Math.max(60, Math.round(c.n * q));
-    const anelN = c.anelN ? Math.max(60, Math.round(c.anelN * q)) : 0;
-    const partes = montarPartes(c, n, anelN);
-    const total = partes.reduce((s, p) => s + p.base.length, 0);
-    const mix = (1 - c.d) * 0.85;
-    const rgb = FROST.map((v, i) => Math.round(v + (STEEL[i] - v) * mix));
-    return {
-      ...c, partes, rgb,
-      rPx: c.r * base,
-      grow:1, dim:1, lit:0,
-      prefixo: `rgba(${rgb[0]},${rgb[1]},${rgb[2]},`,
-      buf: Array.from({ length: total }, () => ({ sx:0, sy:0, tam:0, a:0, z:0, aceso:false, mix:0 })),
-      spin: rand() * Math.PI * 2,
-      vel : (Math.PI * 2) / c.per,
-      fase: rand() * Math.PI * 2,
-      flutW: (Math.PI * 2) / (22 + rand() * 20),
-      alpha: c.futuro ? 0.16 : 0.16 + c.d * 0.84,
-      dot  : (0.8 + c.d * 0.9) * (W < 700 ? 1.05 : 1),
-      sx:0, sy:0
-    };
-  });
-
-  const total = Math.round((W * H) / DENSIDADE_STARFIELD);
-  estrelas = [];
-  for(const cam of CAMADAS){
-    const nc = Math.round(total * cam.frac);
-    for(let i = 0; i < nc; i++){
-      const c = rand() < cam.steel ? STEEL : FROST;
-      estrelas.push({
-        x: rand() * W, y: rand() * H,
-        r: cam.r[0] + rand() * (cam.r[1] - cam.r[0]),
-        a: cam.a[0] + rand() * (cam.a[1] - cam.a[0]),
-        drift: cam.drift * (0.7 + rand() * 0.6),
-        par: cam.par,
-        prefixo: `rgba(${c[0]},${c[1]},${c[2]},`,
-        fase: rand() * Math.PI * 2,
-        freq: 0.2 + rand() * 0.6
-      });
-    }
-  }
-
-  NEBULOSAS = [
-    { x:0.70, y:0.46, r:0.48, cor:'18,48,84',  a:0.22, par:0.02 },
-    { x:0.36, y:0.20, r:0.34, cor:'0,153,204', a:0.06, par:0.04 },
-    { x:0.90, y:0.82, r:0.30, cor:'26,32,56',  a:0.16, par:0.06 },
-    { x:0.14, y:0.32, r:0.26, cor:'30,40,64',  a:0.12, par:0.05 }
-  ];
-
-  posicionarMundos();
-}
-
-/* ---------- interação: lente, crescimento e parallax ---------- */
-const ptr = { x:-1e4, y:-1e4, ativo:false };
-const par = { x:0, y:0 };
-let focado = null;
-window.addEventListener('mousemove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.ativo = true; }, { passive:true });
-document.addEventListener('mouseleave', () => { ptr.ativo = false; });
-
-function posicionarMundos(){
-  for(const m of mundos){
-    if(!m.chave) continue;
-    let el = campo.querySelector('[data-mundo="' + m.chave + '"]');
-    if(!el && m.futuro){
-      el = document.createElement('span');
-      el.className = 'mundo futuro'; el.dataset.mundo = m.chave; el.setAttribute('aria-hidden', 'true');
-      el.innerHTML = '<span class="linha"></span><span class="rotulo etiqueta"><span class="nome">In exploration</span></span>';
-      campo.appendChild(el);
-    }
-    if(!el) continue;
-    if(!el.dataset.ligado){
-      el.dataset.ligado = '1';
-      const liga = () => { focado = el.dataset.mundo; };
-      const solta = () => { if(focado === el.dataset.mundo) focado = null; };
-      el.addEventListener('mouseenter', liga);
-      el.addEventListener('mouseleave', solta);
-      el.addEventListener('focus', liga);
-      el.addEventListener('blur', solta);
-    }
-    el.style.left = (m.fx * 100) + '%';
-    el.style.top  = (m.fy * 100) + '%';
-    el.style.setProperty('--r', Math.round(m.rPx) + 'px');
-    el.classList.toggle('lado-esq', m.lado === 'esq');
-    el.classList.toggle('pos-baixo', m.pos === 'baixo');
-  }
-}
-
-/* ---------- fundo ---------- */
-function fundoBase(c){
-  c.save();
-  c.translate(0.68 * W, 0.45 * H);
-  c.scale(1.20 * W, 0.90 * H);
-  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-  g.addColorStop(0.00, '#101a30');
-  g.addColorStop(0.55, '#0A0E1A');
-  g.addColorStop(1.00, '#06090F');
-  c.fillStyle = g;
-  c.fillRect(-2, -2, 4, 4);
-  c.restore();
-}
-function nebulosa(c, t){
-  for(let i = 0; i < NEBULOSAS.length; i++){
-    const n = NEBULOSAS[i];
-    const deriva = Math.sin(t * 0.05 + i) * (W * 0.01);
-    c.save();
-    c.translate(n.x * W + deriva + par.x * W * n.par, n.y * H + par.y * H * n.par);
-    c.scale(W * n.r, H * n.r * 2.1);
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-    g.addColorStop(0, `rgba(${n.cor},${n.a})`);
-    g.addColorStop(1, `rgba(${n.cor},0)`);
-    c.fillStyle = g;
-    c.fillRect(-1, -1, 2, 2);
-    c.restore();
-  }
-}
-function starfield(c, t){
-  for(const e of estrelas){
-    const x = (((e.x + t * e.drift + par.x * W * e.par) % (W + 10)) + W + 10) % (W + 10) - 5;
-    const y = e.y + par.y * H * e.par;
-    const tw = 0.6 + 0.4 * Math.sin(t * e.freq + e.fase);
-    c.fillStyle = e.prefixo + (e.a * tw).toFixed(3) + ')';
-    c.beginPath();
-    c.arc(x, y, e.r, 0, Math.PI * 2);
-    c.fill();
-  }
-}
-function vinheta(c){
-  const g = c.createLinearGradient(0, 0, W, 0);
-  g.addColorStop(0.00, 'rgba(6,9,15,0.72)');
-  g.addColorStop(0.17, 'rgba(6,9,15,0)');
-  g.addColorStop(0.83, 'rgba(6,9,15,0)');
-  g.addColorStop(1.00, 'rgba(6,9,15,0.72)');
-  c.fillStyle = g;
-  c.fillRect(0, 0, W, H);
-}
-function halo(c, m){
-  const R = m.rPx * m.grow;
-  const g = c.createRadialGradient(m.sx, m.sy, R * 0.6, m.sx, m.sy, R * 1.9);
-  g.addColorStop(0, 'rgba(0,153,204,' + (0.16 * m.dim).toFixed(3) + ')');
-  g.addColorStop(1, 'rgba(0,153,204,0)');
-  c.fillStyle = g;
-  c.fillRect(m.sx - R * 2, m.sy - R * 2, R * 4, R * 4);
-}
-function ligacoes(c, t){
-  const idx = {};
-  for(const m of mundos) if(m.chave) idx[m.chave] = m;
-  c.lineWidth = 1;
-  c.strokeStyle = 'rgba(0,153,204,0.30)';
-  c.setLineDash([2, 6]);
-  for(const [a, b] of LIGACOES){
-    const A = idx[a], B = idx[b]; if(!A || !B) continue;
-    c.beginPath(); c.moveTo(A.sx, A.sy); c.lineTo(B.sx, B.sy); c.stroke();
-  }
-  c.setLineDash([]);
-  LIGACOES.forEach(([a, b], k) => {
-    const A = idx[a], B = idx[b]; if(!A || !B) return;
-    const f = ((t * 0.06) + (k * 0.31)) % 1;
-    c.fillStyle = 'rgba(0,245,255,0.9)';
-    c.beginPath();
-    c.arc(A.sx + (B.sx - A.sx) * f, A.sy + (B.sy - A.sy) * f, 1.6, 0, Math.PI * 2);
-    c.fill();
-  });
-}
-
-/* ---------- mundos ---------- */
-function desenharMundo(c, m, t){
-  const spinBase = m.spin + t * m.vel;
-  const mx = m.sx, cy = m.sy;
-  const buf = m.buf;
-  let k = 0;
-
-  const ativo = focado && m.chave === focado;
-  m.grow += ((ativo ? 1.08 : 1) - m.grow) * 0.08;
-  m.dim  += (((focado && !ativo) ? 0.55 : 1) - m.dim) * 0.08;
-  m.lit  += ((ativo ? 1 : 0) - m.lit) * 0.1;
-  const alphaBase = m.futuro ? (0.16 + 0.5 * m.lit) : m.alpha;
-  const lente = ativo && ptr.ativo;
-  const lensR = m.rPx * m.grow * 0.55, lensF = 0.55;
-
-  for(const parte of m.partes){
-    const spin = spinBase * parte.velMul;
-    const cs = Math.cos(spin), sn = Math.sin(spin);
-    const cx1 = Math.cos(parte.tiltX), sx1 = Math.sin(parte.tiltX);
-    const cz1 = Math.cos(parte.tiltZ), sz1 = Math.sin(parte.tiltZ);
-    const R = m.rPx * m.grow * parte.escala;
-    const base = parte.base;
-    for(let i = 0; i < base.length; i++){
-      const p = base[i];
-      const x1 =  p.x * cs + p.z * sn;
-      const z1 = -p.x * sn + p.z * cs;
-      const y2 =  p.y * cx1 - z1 * sx1;
-      const z2 =  p.y * sx1 + z1 * cx1;
-      const x3 =  x1 * cz1 - y2 * sz1;
-      const y3 =  x1 * sz1 + y2 * cz1;
-      const persp = FOCAL / (FOCAL - z2);
-      const depth = (z2 + 1) / 2;
-      const o = buf[k++];
-      o.sx = mx + x3 * R * persp;
-      o.sy = cy - y3 * R * persp;
-      o.tam = m.dot * (0.55 + 0.9 * depth) * persp * parte.dotMul;
-      o.a  = (0.10 + 0.9 * Math.pow(depth, 1.4)) * alphaBase * parte.alphaMul * m.dim;
-      o.z  = z2 * parte.escala;
-      o.aceso = !!(parte.acentos && parte.acentos.has(i) && depth > 0.5);
-      o.mix = 0;
-      if(lente){
-        const ddx = o.sx - ptr.x, ddy = o.sy - ptr.y;
-        const dist = Math.sqrt(ddx * ddx + ddy * ddy);
-        if(dist < lensR){
-          const f = 1 - dist / lensR;
-          const push = f * f * lensF;
-          o.sx += ddx * push; o.sy += ddy * push;
-          o.tam *= 1 + f * 1.7;
-          o.a = Math.min(1, o.a + f * 0.35);
-          o.mix = f;
-        }
-      }
-    }
-  }
-
-  buf.sort((a, b) => a.z - b.z);
-
-  const suave = m.d < 0.5;
-  if(suave){ c.shadowColor = m.prefixo + '0.9)'; c.shadowBlur = 4; }
-  for(let i = 0; i < buf.length; i++){
-    const o = buf[i];
-    if(o.aceso){
-      c.fillStyle = ELECTRIC;
-      c.shadowColor = ELECTRIC;
-      c.shadowBlur = 10;
-      c.globalAlpha = Math.min(1, o.a * 1.2);
-      c.beginPath();
-      c.arc(o.sx, o.sy, Math.max(0.4, o.tam * 1.3), 0, Math.PI * 2);
-      c.fill();
-      c.shadowBlur = suave ? 4 : 0;
-      if(suave) c.shadowColor = m.prefixo + '0.9)';
-      c.globalAlpha = 1;
-    } else if(o.mix > 0.02){
-      const r = Math.round(m.rgb[0] + (CYAN[0] - m.rgb[0]) * o.mix);
-      const g = Math.round(m.rgb[1] + (CYAN[1] - m.rgb[1]) * o.mix);
-      const b = Math.round(m.rgb[2] + (CYAN[2] - m.rgb[2]) * o.mix);
-      c.fillStyle = `rgba(${r},${g},${b},${o.a.toFixed(3)})`;
-      c.beginPath();
-      c.arc(o.sx, o.sy, Math.max(0.35, o.tam), 0, Math.PI * 2);
-      c.fill();
-    } else {
-      c.fillStyle = m.prefixo + o.a.toFixed(3) + ')';
-      c.beginPath();
-      c.arc(o.sx, o.sy, Math.max(0.35, o.tam), 0, Math.PI * 2);
-      c.fill();
-    }
-  }
-  c.shadowBlur = 0;
-}
-
-function desenhar(t){
-  // parallax suavizado a partir do mouse (fração -0.5..0.5 da viewport)
-  const alvoX = (ptr.ativo && !movReduzido) ? (ptr.x / W - 0.5) : 0;
-  const alvoY = (ptr.ativo && !movReduzido) ? (ptr.y / H - 0.5) : 0;
-  par.x += (alvoX - par.x) * 0.06;
-  par.y += (alvoY - par.y) * 0.06;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  fundoBase(ctx);
-  nebulosa(ctx, t);
-  starfield(ctx, t);
-
-  // o campo rola com a página; o canvas é fixo. Lendo o retângulo a cada quadro,
-  // mundo e etiqueta HTML compartilham a mesma origem e nunca desalinham.
-  const rc = campo.getBoundingClientRect();
-  for(const m of mundos){
-    m.sx = rc.left + m.fx * rc.width + par.x * W * 0.01 * m.d;
-    m.sy = rc.top  + m.fy * rc.height + par.y * H * 0.01 * m.d + Math.sin(t * m.flutW + m.fase) * flut * m.d;
-  }
-  ligacoes(ctx, t);
-  for(const m of mundos){
-    const lim = m.rPx * 2;
-    if(m.sy + lim < 0 || m.sy - lim > H) continue;
-    if(m.halo) halo(ctx, m);
-    desenharMundo(ctx, m, t);
-  }
-  vinheta(ctx);
-}
-
-/* ---------- loop e orçamento ---------- */
-let tempo = reduzido ? 8 : 0;
-let ultimo = 0, raf = 0, rodando = false, naTela = true;
-
-function loop(agora){
-  if(!rodando) return;
-  const dt = Math.min((agora - ultimo) / 1000, 0.05);
-  ultimo = agora;
-  tempo += dt;
-  desenhar(tempo);
-  raf = requestAnimationFrame(loop);
-}
-function iniciarLoop(){
-  if(rodando || reduzido || document.hidden || !naTela) return;
-  rodando = true;
-  ultimo = performance.now();
-  raf = requestAnimationFrame(loop);
-}
-function pararLoop(){
-  rodando = false;
-  cancelAnimationFrame(raf);
-}
-
-if('IntersectionObserver' in window && regiao){
-  new IntersectionObserver(entradas => {
-    naTela = entradas[0].isIntersecting;
-    if(naTela) iniciarLoop(); else pararLoop();
-  }, { threshold: 0 }).observe(regiao);
-}
-document.addEventListener('visibilitychange', () => {
-  if(document.hidden) pararLoop(); else iniciarLoop();
-});
-
-let agendado = false;
-function aoRedimensionar(){
-  if(agendado) return;
-  agendado = true;
-  requestAnimationFrame(() => {
-    agendado = false;
-    const w = window.innerWidth, h = window.innerHeight;
-    if(w !== W || Math.abs(h - H) > 120){
-      construir();
-      if(reduzido) desenhar(tempo);
-    }
-  });
-}
-window.addEventListener('resize', aoRedimensionar);
-window.addEventListener('orientationchange', () => setTimeout(aoRedimensionar, 250));
-
-construir();
-if(reduzido){
-  desenhar(tempo);
-  let pend = false;
-  window.addEventListener('scroll', () => {
-    if(pend) return;
-    pend = true;
-    requestAnimationFrame(() => { pend = false; desenhar(tempo); });
-  }, { passive:true });
-} else {
-  iniciarLoop();
-}
-
-/* ---------- toque: etiqueta aparece quando o mundo passa pela faixa central da tela ---------- */
-if(window.matchMedia('(hover:none)').matches){
-  /* no toque, so UMA etiqueta acesa por vez: a do mundo mais proximo do centro da
-     tela. Mundos "em exploracao" ficam de fora. Passivo e limitado a um quadro. */
-  const alvosEtiqueta = Array.from(campo.querySelectorAll('.mundo')).filter(el => !el.classList.contains('futuro'));
-  let etiquetaAcesa = null, etiquetaPend = false;
-  const escolherEtiqueta = () => {
-    etiquetaPend = false;
-    const meio = window.innerHeight / 2, limite = window.innerHeight * 0.32;
-    let melhor = null, menor = Infinity;
-    for(const el of alvosEtiqueta){
-      const r = el.getBoundingClientRect();
-      if(r.bottom < 0 || r.top > window.innerHeight) continue;
-      const d = Math.abs((r.top + r.bottom) / 2 - meio);
-      if(d < menor){ menor = d; melhor = el; }
-    }
-    if(menor > limite) melhor = null;
-    if(melhor !== etiquetaAcesa){
-      if(etiquetaAcesa) etiquetaAcesa.classList.remove('visivel');
-      if(melhor) melhor.classList.add('visivel');
-      etiquetaAcesa = melhor;
-    }
-  };
-  const agendarEtiqueta = () => { if(!etiquetaPend){ etiquetaPend = true; requestAnimationFrame(escolherEtiqueta); } };
-  window.addEventListener('scroll', agendarEtiqueta, { passive:true });
-  window.addEventListener('resize', agendarEtiqueta, { passive:true });
-  escolherEtiqueta();
-}
-
-/* ============================================================
-   ESFERA DE IMAGENS — molduras curvas que seguem a esfera; a imagem
-   dentro é plana (sem distorção) e maior que a moldura (cover).
-   Troque os caminhos abaixo pelos screenshots in-game (~16:10).
-   ============================================================ */
-const IMAGENS_ESFERA = Array.from({ length:13 }, (_, i) =>
-  `../img/esfera/gameplay-${String(i + 1).padStart(2, '0')}.webp`);
-/* seis filas (5 · 10 · 12 · 12 · 10 · 5) = 54 tiles; `alt` = altura em graus; OCUP = fração do espaço angular ocupada pela moldura */
-const FILAS_ESFERA = [
-  { lat: 66, alt:23.5, n:5 }, { lat: 40, alt:23.5, n:10 }, { lat: 14, alt:23.5, n:12 },
-  { lat:-14, alt:23.5, n:12 }, { lat:-40, alt:23.5, n:10 }, { lat:-66, alt:23.5, n:5 }
-];
-const OCUP = 0.90;
-const ESF_VEL = (Math.PI * 2) / 48;       // uma volta a cada 48 s
-const ESF_TILT_X = -12 * Math.PI / 180, ESF_TILT_Z = -23 * Math.PI / 180;  // eixo inclinado como um planeta
-const ESF_FOCAL = 4.0;
-
-const esfCv = document.getElementById('esfera');
-if(esfCv && esfCv.getContext){
-  const ec = esfCv.getContext('2d');
-  const imgs = IMAGENS_ESFERA.map(() => { const im = new Image(); im.decoding = 'async'; return im; });
-  const carregarEsfera = () => imgs.forEach((im, i) => { im.src = IMAGENS_ESFERA[i]; });
-  document.readyState === 'complete' ? carregarEsfera() : window.addEventListener('load', carregarEsfera, { once:true });
-
-  const tiles = [];
-  let k = 0;
-  FILAS_ESFERA.forEach((f, fi) => {
-    const passo = 360 / f.n, larg = passo * OCUP;
-    for(let i = 0; i < f.n; i++){
-      const lon = i * passo + (fi % 2) * passo / 2;
-      tiles.push({
-        lat0:(f.lat - f.alt / 2) * Math.PI / 180, lat1:(f.lat + f.alt / 2) * Math.PI / 180,
-        lon0:(lon - larg / 2) * Math.PI / 180,     lon1:(lon + larg / 2) * Math.PI / 180,
-        img:null, iImg:-1, cresce:1, path:null, z:0, pts:null, cx:0, cy:0
-      });
-      k++;
-    }
-  });
-
-  // distribui as imagens sem repetir entre tiles vizinhos (raio de 40°), equilibrando o uso
-  (function(){
-    const uso = new Array(imgs.length).fill(0);
-    const c = tiles.map(t => { const la = (t.lat0 + t.lat1) / 2, lo = (t.lon0 + t.lon1) / 2;
-      return [Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]; });
-    const LIM = Math.cos(40 * Math.PI / 180);
-    tiles.forEach((t, i) => {
-      const viz = new Set();
-      for(let j = 0; j < i; j++){ if(c[i][0]*c[j][0] + c[i][1]*c[j][1] + c[i][2]*c[j][2] > LIM) viz.add(tiles[j].iImg); }
-      let m = -1;
-      for(let q = 0; q < imgs.length; q++){ if(!viz.has(q) && (m < 0 || uso[q] < uso[m])) m = q; }
-      if(m < 0) m = uso.indexOf(Math.min(...uso));
-      t.iImg = m; t.img = imgs[m]; uso[m]++;
-    });
-  })();
-  let eW = 0, eDpr = 1, eR = 0, eCx = 0, eCy = 0;
-  const ePtr = { x:-1e4, y:-1e4, dentro:false };
-  let eFoco = -1;
-
-  function esfMedir(){
-    const lado = esfCv.clientWidth; if(!lado) return false;
-    eDpr = Math.min(window.devicePixelRatio || 1, 2);
-    if(esfCv.width !== Math.round(lado * eDpr)){ esfCv.width = esfCv.height = Math.round(lado * eDpr); }
-    eW = lado; eR = lado / 2.9; eCx = eCy = lado / 2;
-    return true;
-  }
-
-  const cTx = Math.cos(ESF_TILT_X), sTx = Math.sin(ESF_TILT_X), cTz = Math.cos(ESF_TILT_Z), sTz = Math.sin(ESF_TILT_Z);
-  function proj(lat, lon, giro, out){
-    const cl = Math.cos(lat);
-    let x = cl * Math.sin(lon + giro), y = Math.sin(lat), z = cl * Math.cos(lon + giro);
-    let y2 = y * cTx - z * sTx, z2 = y * sTx + z * cTx;            // inclinação X
-    let x3 = x * cTz - y2 * sTz, y3 = x * sTz + y2 * cTz;          // inclinação Z
-    const s = ESF_FOCAL / (ESF_FOCAL - z2);
-    out[0] = eCx + x3 * eR * s; out[1] = eCy - y3 * eR * s; out[2] = z2;
-  }
-
-  /* contorno curvo: amostra as quatro arestas (lat/lon constantes) e arredonda os cantos */
-  const P = [0,0,0];
-  function contorno(t, giro, escala){
-    const N = 7, ini = 0.09, fim = 0.91, pts = [];
-    const lerp = (a, b, u) => a + (b - a) * u;
-    let zMin = 1;
-    const aresta = (fLat, fLon) => { for(let i = 0; i <= N; i++){ const u = lerp(ini, fim, i / N); proj(fLat(u), fLon(u), giro, P); pts.push([P[0], P[1]]); if(P[2] < zMin) zMin = P[2]; } };
-    const canto = (lat, lon) => { proj(lat, lon, giro, P); if(P[2] < zMin) zMin = P[2]; return [P[0], P[1]]; };
-    const segs = [];
-    aresta(() => t.lat0, u => lerp(t.lon0, t.lon1, u)); segs.push(pts.splice(0));  // base
-    aresta(u => lerp(t.lat0, t.lat1, u), () => t.lon1); segs.push(pts.splice(0));  // direita
-    aresta(() => t.lat1, u => lerp(t.lon1, t.lon0, u)); segs.push(pts.splice(0));  // topo
-    aresta(u => lerp(t.lat1, t.lat0, u), () => t.lon0); segs.push(pts.splice(0));  // esquerda
-    const cantos = [canto(t.lat0, t.lon1), canto(t.lat1, t.lon1), canto(t.lat1, t.lon0), canto(t.lat0, t.lon0)];
-    // centro e escala (crescimento no hover)
-    let cx = 0, cy = 0, n = 0;
-    for(const s of segs) for(const p of s){ cx += p[0]; cy += p[1]; n++; }
-    cx /= n; cy /= n;
-    const E = p => [cx + (p[0] - cx) * escala, cy + (p[1] - cy) * escala];
-    const path = new Path2D();
-    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-    segs.forEach((s, si) => {
-      s.forEach((p, pi) => { const q = E(p); if(si === 0 && pi === 0) path.moveTo(q[0], q[1]); else path.lineTo(q[0], q[1]); minX = Math.min(minX, q[0]); maxX = Math.max(maxX, q[0]); minY = Math.min(minY, q[1]); maxY = Math.max(maxY, q[1]); });
-      const c = E(cantos[si]), prox = E(segs[(si + 1) % 4][0]);
-      path.quadraticCurveTo(c[0], c[1], prox[0], prox[1]);
-    });
-    path.closePath();
-    return { path, cx, cy, zMin, bb:[minX, minY, maxX - minX, maxY - minY] };
-  }
-
-  function esfDesenhar(t){
-    if(!esfMedir()) return;
-    ec.setTransform(eDpr, 0, 0, eDpr, 0, 0);
-    ec.clearRect(0, 0, eW, eW);
-    const giro = t * ESF_VEL;
-
-    // geometria + visibilidade
-    const vis = [];
-    for(let i = 0; i < tiles.length; i++){
-      const tl = tiles[i];
-      proj((tl.lat0 + tl.lat1) / 2, (tl.lon0 + tl.lon1) / 2, giro, P);
-      tl.z = P[2];
-      const alvo = (eFoco === i) ? 1.34 : 1;
-      tl.cresce += (alvo - tl.cresce) * 0.14;
-      if(tl.z < 0.02) continue;
-      const g = contorno(tl, giro, tl.cresce);
-      // só descarta quando a moldura já está bem atrás do horizonte; o resto é recortado pela silhueta da esfera
-      if(g.zMin < -0.22) continue;
-      tl.path = g.path; tl.cx = g.cx; tl.cy = g.cy; tl.bb = g.bb; tl.zMin = g.zMin;
-      vis.push(i);
-    }
-    vis.sort((a, b) => tiles[a].z - tiles[b].z);          // de trás para a frente
-    if(eFoco >= 0){ const j = vis.indexOf(eFoco); if(j >= 0){ vis.splice(j, 1); vis.push(eFoco); } }
-
-    // hover: o tile mais à frente sob o cursor
-    let novoFoco = -1;
-    if(ePtr.dentro){
-      for(let j = vis.length - 1; j >= 0; j--){ const tl = tiles[vis[j]]; if(ec.isPointInPath(tl.path, ePtr.x * eDpr, ePtr.y * eDpr)){ novoFoco = vis[j]; break; } }
-    }
-    eFoco = novoFoco;
-    esfCv.style.cursor = eFoco >= 0 ? 'pointer' : '';
-
-    // recorte pela silhueta da esfera: molduras que dobram na borda ficam contidas no disco
-    const rSil = eR * ESF_FOCAL / Math.sqrt(ESF_FOCAL * ESF_FOCAL - 1);
-    ec.save();
-    ec.beginPath(); ec.arc(eCx, eCy, rSil, 0, Math.PI * 2); ec.clip();
-
-    for(const i of vis){
-      const tl = tiles[i];
-      const prof = Math.max(0, Math.min(1, tl.z));                       // 0 na borda, 1 no centro
-      const surge = Math.max(0, Math.min(1, (tl.z - 0.02) / 0.30));       // fade pelo centro do tile: linear, sem saltos nas filas externas
-      const foco = eFoco === i;
-      const alpha = (foco ? 1 : 0.45 + 0.55 * prof) * surge;
-
-      // glow ciano da moldura
-      ec.save();
-      ec.globalAlpha = alpha;
-      ec.shadowColor = 'rgba(0,245,255,' + (foco ? 0.75 : 0.45) + ')';
-      ec.shadowBlur = (foco ? 34 : 18) * eDpr;
-      ec.fillStyle = 'rgba(6,9,15,0.9)';
-      ec.fill(tl.path);
-      ec.restore();
-
-      // imagem plana, maior que a moldura (cover), recortada pela moldura curva
-      ec.save();
-      ec.globalAlpha = alpha;
-      ec.clip(tl.path);
-      const im = tl.img, bb = tl.bb;
-      if(im.complete && im.naturalWidth){
-        const esc = Math.max(bb[2] / im.naturalWidth, bb[3] / im.naturalHeight) * 1.12;
-        const w = im.naturalWidth * esc, hh = im.naturalHeight * esc;
-        ec.imageSmoothingEnabled = true; ec.imageSmoothingQuality = 'high';
-        ec.drawImage(im, tl.cx - w / 2, tl.cy - hh / 2, w, hh);
-      }
-      // escurece rumo à borda da esfera
-      ec.fillStyle = 'rgba(6,9,15,' + ((1 - prof) * 0.55).toFixed(3) + ')';
-      ec.fillRect(bb[0] - 2, bb[1] - 2, bb[2] + 4, bb[3] + 4);
-      ec.restore();
-
-      // borda
-      ec.save();
-      ec.globalAlpha = alpha;
-      ec.lineWidth = 1;
-      ec.strokeStyle = foco ? 'rgba(0,245,255,0.8)' : 'rgba(232,244,248,0.22)';
-      ec.stroke(tl.path);
-      ec.restore();
-    }
-    ec.restore();
-  }
-
-  esfCv.addEventListener('mousemove', e => { const r = esfCv.getBoundingClientRect(); ePtr.x = e.clientX - r.left; ePtr.y = e.clientY - r.top; ePtr.dentro = true; }, { passive:true });
-  esfCv.addEventListener('mouseleave', () => { ePtr.dentro = false; });
-
-  let eRodando = false, eRaf = 0, eUlt = 0, eTempo = 0, eNaTela = true, eVelFator = 1;
-  function eLoop(agora){
-    if(!eRodando) return;
-    const dt = Math.min((agora - eUlt) / 1000, 0.05); eUlt = agora;
-    eVelFator += (((eFoco >= 0) ? 0.15 : 1) - eVelFator) * 0.08;   // ao apontar um tile, o giro quase para para dar tempo de olhar
-    eTempo += dt * eVelFator;
-    esfDesenhar(eTempo);
-    eRaf = requestAnimationFrame(eLoop);
-  }
-  function eIniciar(){ if(eRodando || reduzido || document.hidden || !eNaTela) return; eRodando = true; eUlt = performance.now(); eRaf = requestAnimationFrame(eLoop); }
-  function eParar(){ eRodando = false; cancelAnimationFrame(eRaf); }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(en => { eNaTela = en[0].isIntersecting; if(eNaTela) eIniciar(); else eParar(); }, { threshold:0 }).observe(esfCv);
-  }
-  document.addEventListener('visibilitychange', () => { if(document.hidden) eParar(); else eIniciar(); });
-  window.addEventListener('resize', () => { if(reduzido) esfDesenhar(eTempo); });
-  imgs.forEach(im => { im.onload = () => { if(reduzido) esfDesenhar(eTempo); }; });
-  if(reduzido) esfDesenhar(0); else eIniciar();
-}
-
-})();
-
-/* ---------- revelação das seções no scroll (independente do canvas) ---------- */
-(function(){
-  const alvos = document.querySelectorAll('.fade');
-  if(!alvos.length) return;
-  // cascata: filhos diretos do bloco recebem --i em ordem; cards e itens de lista também
-  alvos.forEach(bloco => {
-    let i = 0;
-    for(const el of bloco.children){ el.classList.add('revela'); el.style.setProperty('--i', i++); }
-    bloco.querySelectorAll('.card').forEach((el, n) => { el.classList.add('revela'); el.style.setProperty('--i', n + 1); });
-    bloco.querySelectorAll('.lista-troca li').forEach((el, n) => el.style.setProperty('--i', n));
-  });
-  const mostrar = el => el.classList.add('visto');
-  if(!('IntersectionObserver' in window)){ alvos.forEach(mostrar); return; }
-  const io = new IntersectionObserver((entradas, obs) => {
-    for(const e of entradas){
-      if(e.isIntersecting){ mostrar(e.target); obs.unobserve(e.target); }
-    }
-  }, { rootMargin:'0px 0px -12% 0px', threshold:0.05 });
-  alvos.forEach(el => io.observe(el));
-  // segurança: nada fica invisível se o observer não disparar (iframes, zoom, impressão)
-  window.addEventListener('beforeprint', () => alvos.forEach(mostrar));
-  setTimeout(() => {
-    alvos.forEach(el => { const r = el.getBoundingClientRect(); if(r.top < innerHeight && r.bottom > 0) mostrar(el); });
-  }, 1200);
-})();
-</script>
-
-<script>
-(function(){
-  const b = document.getElementById('voltar-topo');
-  if(!b) return;
-  const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pend = false;
-  const check = () => { pend = false; b.classList.toggle('ativo', window.scrollY > window.innerHeight * 0.8); };
-  window.addEventListener('scroll', () => { if(!pend){ pend = true; requestAnimationFrame(check); } }, { passive:true });
-  check();
-  b.addEventListener('click', e => {
-    e.preventDefault();
-    window.scrollTo({ top:0, behavior: suave ? 'smooth' : 'auto' });
-    if(history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-  });
-})();
-</script>
 </body>
 </html>
